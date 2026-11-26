@@ -43,10 +43,15 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 td.waiting{color:var(--accent);font-weight:600}
 footer{font-size:13px;color:var(--muted)}
 footer p{margin:4px 0}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+nav.top a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
+<nav class="top" aria-label="Pages"><a href="solution.html">Solution</a><a href="./" aria-current="page">Daily tracker</a></nav>
 <header>
 <div class="eyebrow">Wiom · CSP install journey</div>
 <h1>Bookings that go unanswered after a technician is assigned</h1>
@@ -84,67 +89,25 @@ footer p{margin:4px 0}
 <p>Refreshed every morning around 10:45 AM IST. October is counted by slot day here (10.5%); counted by booking date it is 10.6%.</p>
 </footer>
 </main>
+<script src="tracker-chart.js"></script>
 <script>
 (function(){
-var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function dn(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5}
-function iso(n){return new Date(n*864e5).toISOString().slice(0,10)}
-function lab(s){return (+s.slice(8,10))+' '+MON[+s.slice(5,7)-1]}
-function pct(a,b){return b?100*a/b:0}
-function fmt(n){return n.toLocaleString('en-IN')}
-function sum(rs,k){return rs.reduce(function(s,r){return s+r[k]},0)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function render(t,rel){
- var rows=t.rows.slice().sort(function(a,b){return a.d<b.d?-1:1});
- var oct=rows.filter(function(r){return r.d.slice(0,7)==='2026-10'});
- var octA=sum(oct,'assigned'),octN=sum(oct,'no_answer'),octP=pct(octN,octA);
- // A slot day is final once the system has had 4 days to remove its unanswered bookings.
- var genDay=dn(new Date(t.generated_at).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}));
- rows.forEach(function(r){r.final=genDay-dn(r.d)>=4});
- var shown=rows.filter(function(r){return r.d>='2026-11-01'});
- var fin=shown.filter(function(r){return r.final});
- var l7=fin.slice(-7),l7A=sum(l7,'assigned'),l7N=sum(l7,'no_answer');
- var wait=shown.filter(function(r){return !r.final&&r.open_now>0});
- var last=rows[rows.length-1];
- document.getElementById('k-oct').textContent=octP.toFixed(1)+'%';
- document.getElementById('k-oct-sub').textContent=fmt(octN)+' of '+fmt(octA)+' bookings with a technician';
- document.getElementById('k-last7').textContent=pct(l7N,l7A).toFixed(1)+'%';
- document.getElementById('k-last7-sub').textContent=l7.length?(fmt(l7N)+' of '+fmt(l7A)+' · '+lab(l7[0].d)+' to '+lab(l7[l7.length-1].d)):'';
- document.getElementById('k-wait').textContent=fmt(sum(wait,'open_now'));
- document.getElementById('k-wait-sub').textContent=wait.length?('bookings from slot days '+lab(wait[0].d)+' to '+lab(wait[wait.length-1].d)):'none right now';
- document.getElementById('asof').textContent='Data to '+lab(last.d)+'. Hover a bar for the numbers.';
- document.getElementById('src').textContent='Source: '+t.source+'. Last refresh: '+new Date(t.generated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST.';
- // chart
- var start=dn('2026-11-01'),end=Math.max(dn(last.d),Math.max.apply(null,rel.map(function(e){return dn(e.d)})))+10;
- var span=end-start+1,W=960,H=360,x0=48,plotW=W-x0-16,y0=44,yB=310,bw=plotW/span;
- var peak=Math.max(15,Math.max.apply(null,shown.map(function(r){return pct(r.no_answer+r.open_now,r.assigned)})));
- var ymax=Math.ceil(peak/5)*5;
- function xOf(s){return x0+(dn(s)-start)*bw}
- function yOf(v){return yB-v/ymax*(yB-y0)}
- var g=[];
- for(var v=0;v<=ymax;v+=5){g.push('<line x1="'+x0+'" x2="'+(x0+plotW)+'" y1="'+yOf(v)+'" y2="'+yOf(v)+'" stroke="var(--grid)"/><text x="'+(x0-8)+'" y="'+(yOf(v)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+v+'%</text>')}
- var bars=shown.map(function(r,i){var a=pct(r.no_answer,r.assigned),w=r.final?0:pct(r.open_now,r.assigned),x=xOf(r.d)+1,bwid=Math.max(bw-2,1);
-  return '<rect x="'+x+'" y="'+yOf(a)+'" width="'+bwid+'" height="'+(yB-yOf(a))+'" fill="var(--accent)" rx="2"/>'+(w>0?'<rect x="'+x+'" y="'+yOf(a+w)+'" width="'+bwid+'" height="'+(yOf(a)-yOf(a+w))+'" fill="var(--accent-soft)" rx="2"/>':'')}).join('');
- var octLine='<line x1="'+x0+'" x2="'+(x0+plotW)+'" y1="'+yOf(octP)+'" y2="'+yOf(octP)+'" stroke="var(--ref)" stroke-dasharray="5 4"/><text x="'+(x0+plotW)+'" y="'+(yOf(octP)-6)+'" text-anchor="end" font-size="12" fill="var(--muted)">October average '+octP.toFixed(1)+'%</text>';
- var marks=rel.map(function(e,k){var x=xOf(e.d)+bw/2;return '<line x1="'+x+'" x2="'+x+'" y1="'+(y0-8+k*16)+'" y2="'+yB+'" stroke="var(--mark)" stroke-dasharray="2 3"/><text x="'+(x+5)+'" y="'+(y0+2+k*16)+'" font-size="12" fill="var(--ink)">'+esc(lab(e.d)+' · '+e.label)+'</text>'}).join('');
- var ticks=[];for(var n=start;n<=end;n+=7){var s=iso(n);ticks.push('<text x="'+(xOf(s)+bw/2)+'" y="'+(yB+20)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+lab(s)+'</text>')}
- var hits=shown.map(function(r,i){return '<rect data-i="'+i+'" x="'+xOf(r.d)+'" y="'+y0+'" width="'+bw+'" height="'+(yB-y0)+'" fill="transparent"/>'}).join('');
- var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Share of bookings with a technician removed with no answer, by slot day, with release dates marked">'+g.join('')+bars+octLine+marks+'<line x1="'+x0+'" x2="'+(x0+plotW)+'" y1="'+yB+'" y2="'+yB+'" stroke="var(--ref)"/>'+ticks.join('')+hits+'</svg>';
- var box=document.getElementById('chart');box.insertAdjacentHTML('afterbegin',svg);
- var tip=document.getElementById('tip');
- box.querySelectorAll('rect[data-i]').forEach(function(el){
-  el.addEventListener('mousemove',function(ev){var r=shown[+el.getAttribute('data-i')],b=box.getBoundingClientRect();
-   tip.innerHTML='<b>'+lab(r.d)+'</b>'+fmt(r.assigned)+' with a technician<br>'+fmt(r.installed)+' installed · '+fmt(r.csp_reason)+' closed with a reason<br>'+fmt(r.no_answer)+' removed with no answer ('+pct(r.no_answer,r.assigned).toFixed(1)+'%)'+(!r.final&&r.open_now?'<br>'+fmt(r.open_now)+' still waiting for an answer':'');
-   tip.style.display='block';var x=ev.clientX-b.left+14,y=ev.clientY-b.top+14;if(x+240>b.width)x=ev.clientX-b.left-250;tip.style.left=x+'px';tip.style.top=y+'px'});
-  el.addEventListener('mouseleave',function(){tip.style.display='none'})});
- // releases
+var T=window.Tracker,lab=T.lab,fmt=T.fmt,pct=T.pct,esc=T.esc;
+function set(id,v){document.getElementById(id).textContent=v}
+T.load().then(function(v){
+ var t=v[0],rel=v[1],S=T.prepare(t),l7=S.l7.rows,w=S.wait.rows;
+ set('k-oct',S.oct.p.toFixed(1)+'%');
+ set('k-oct-sub',fmt(S.oct.n)+' of '+fmt(S.oct.a)+' bookings with a technician');
+ set('k-last7',S.l7.p.toFixed(1)+'%');
+ set('k-last7-sub',l7.length?(fmt(S.l7.n)+' of '+fmt(S.l7.a)+' · '+lab(l7[0].d)+' to '+lab(l7[l7.length-1].d)):'');
+ set('k-wait',fmt(S.wait.n));
+ set('k-wait-sub',w.length?('bookings from slot days '+lab(w[0].d)+' to '+lab(w[w.length-1].d)):'none right now');
+ set('asof','Data to '+lab(S.last.d)+'. Hover a bar for the numbers.');
+ set('src','Source: '+S.source+'. Last refresh: '+S.generated+'.');
+ T.draw(document.getElementById('chart'),document.getElementById('tip'),S,rel);
  document.getElementById('releases').innerHTML=rel.map(function(e){return '<li><span class="when">'+esc(lab(e.d))+'</span><span><b>'+esc(e.label)+'</b><br><span class="note">'+esc(e.detail||'')+'</span></span></li>'}).join('');
- // table
- document.querySelector('#table tbody').innerHTML=rows.slice().reverse().map(function(r){return '<tr><td>'+lab(r.d)+'</td><td>'+fmt(r.assigned)+'</td><td>'+fmt(r.installed)+'</td><td>'+fmt(r.csp_reason)+'</td><td>'+fmt(r.customer_cancelled)+'</td><td>'+fmt(r.no_answer)+'</td><td>'+(r.final?pct(r.no_answer,r.assigned).toFixed(1)+'%':'–')+'</td><td class="'+(!r.final&&r.open_now?'waiting':'')+'">'+(r.final?'–':fmt(r.open_now))+'</td></tr>'}).join('');
-}
-Promise.all([fetch('data/tracker.json',{cache:'no-store'}).then(function(r){return r.json()}),fetch('data/releases.json',{cache:'no-store'}).then(function(r){return r.json()})])
- .then(function(v){render(v[0],v[1])})
- .catch(function(){document.getElementById('asof').textContent='Could not load the data files.'});
+ document.querySelector('#table tbody').innerHTML=S.rows.slice().reverse().map(function(r){return '<tr><td>'+lab(r.d)+'</td><td>'+fmt(r.assigned)+'</td><td>'+fmt(r.installed)+'</td><td>'+fmt(r.csp_reason)+'</td><td>'+fmt(r.customer_cancelled)+'</td><td>'+fmt(r.no_answer)+'</td><td>'+(r.final?pct(r.no_answer,r.assigned).toFixed(1)+'%':'–')+'</td><td class="'+(!r.final&&r.open_now?'waiting':'')+'">'+(r.final?'–':fmt(r.open_now))+'</td></tr>'}).join('');
+}).catch(function(){set('asof','Could not load the data files.')});
 })();
 </script>
 </body>

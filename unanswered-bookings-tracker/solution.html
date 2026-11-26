@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings that go unanswered after a technician is assigned · Wiom CSP install journey</title>
+<meta name="description" content="Diagnosis and next steps for install bookings that get no answer from the CSP after a technician is assigned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:20px}
+nav.top a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:48px 40px 40px}
+/* Prose sits in a readable column; the chart, timeline and plan table use the full width. */
+article>*{max-width:760px;margin-left:auto;margin-right:auto}
+article>.wide{max-width:none}
+a{color:var(--accent)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+h1{margin-top:6px;margin-bottom:8px;font-size:clamp(24px,3.4vw,32px);line-height:1.25}
+.byline{margin-top:0;margin-bottom:20px;font-size:14px;color:var(--muted)}
+.lead{font-size:17px;margin-top:0;margin-bottom:0}
+h2{font-size:21px;line-height:1.3;margin-top:36px;margin-bottom:12px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin-top:28px;margin-bottom:10px}
+p{margin-top:0;margin-bottom:14px}
+ol,ul{margin-top:0;margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+li::marker{color:var(--muted)}
+.muted{color:var(--muted);font-size:14px}
+.tablewrap{overflow-x:auto;margin-top:4px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom-color:var(--ref)}
+table.data{min-width:520px}
+table.data tbody th{font-weight:500}
+table.data td,table.data thead th+th{text-align:right;white-space:nowrap}
+table.plan{min-width:760px}
+table.plan td:first-child,table.plan th:first-child{width:32px;color:var(--muted)}
+table.plan td:nth-child(2){width:36%}
+.figure{margin-top:8px;margin-bottom:14px}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.chartcard{margin-top:8px;margin-bottom:14px;padding:18px;border:1px solid var(--line);border-radius:14px}
+.chart-title{font-weight:600;margin:0}
+.note{font-size:13px;color:var(--muted);margin:0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart{position:relative;overflow-x:auto}
+.chart svg{width:100%;min-width:760px;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:220px;display:none}
+.tip b{display:block;margin-bottom:4px}
+.chartcard figcaption a{white-space:nowrap}
+footer{font-size:13px;color:var(--muted);margin-top:16px}
+footer p{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){main{padding:16px 10px 48px}article{padding:28px 16px 24px}h2{margin-top:28px;padding-top:22px}
+ table.data{min-width:0;font-size:13.5px}table.data th,table.data td{padding:8px 6px}table.data td,table.data thead th+th{white-space:normal}table.data tbody th{width:44%}
+ table.plan{min-width:0}table.plan,table.plan tbody{display:block}table.plan thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.plan tr{display:grid;grid-template-columns:24px 1fr;column-gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+ table.plan td{display:block;border:0;padding:2px 0;width:auto!important}
+ table.plan td:first-child{grid-row:1/span 4}table.plan td+td{grid-column:2}
+ table.plan td:nth-child(2){font-weight:600}table.plan td[data-label]::before{content:attr(data-label) ": ";color:var(--muted)}}
+</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Pages"><a href="solution.html" aria-current="page">Solution</a><a href="./">Daily tracker</a></nav>
+<article>
+<div class="eyebrow">Wiom · CSP install journey</div>
+<h1>Bookings that go unanswered after a technician is assigned: diagnosis and next steps</h1>
+<p class="byline">26 Nov 2026 · Design</p>
+<p class="lead">Once the slot day ends, the CSP gets no push and no in-app update for about 3 days, until the system cancels the booking. In that silence, 1 in 10 bookings with a technician gets no answer from the CSP: no install, no new time, no reason. In October that was 1,070 bookings, 964 of them never installed and ₹10.6 lakh lost. Our goal is that every booking past its slot day gets an answer within a day, and the first fix goes into a test on 30 Nov.</p>
+
+<h2>The problem</h2>
+<p>Every month, 7 to 11 of every 100 install tasks that get a technician get no answer from the CSP: no install, no new time, no reason. The system cancels them four days after the slot day, and by then the customer is usually gone.</p>
+<div class="tablewrap"><table class="data">
+<thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">October (1–31 Oct)</th><th scope="col">November so far (6–18 Nov)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tasks with a technician assigned</th><td>10,132</td><td>3,759</td></tr>
+<tr><th scope="row">Cancelled by the system with no answer from the CSP</th><td>1,070 (10.6%)</td><td>273 (7.3%)</td></tr>
+<tr><th scope="row">Of those, installed later</th><td>106 (9.9%)</td><td>20 (7.3%)</td></tr>
+<tr><th scope="row">Acquisition spend lost (₹1,100 a booking)</th><td>₹10.6 lakh</td><td>₹2.4 lakh so far</td></tr>
+</tbody>
+</table></div>
+<p>At October's rate that is about ₹1.3 crore a year, spread across 309 CSPs rather than a few. Our target is near zero bookings cancelled with no answer, without installs falling below today's 63.1% of tasks with a technician. November is not final yet: 39 of its bookings are still open. <a href="https://claude.ai/artifact/YMVPm1qg3UStXcu4bLYjHF" rel="noopener">Full problem statement</a></p>
+
+<h3>Daily tracker</h3>
+<figure class="chartcard wide">
+<p class="chart-title">Removed with no answer, by slot day</p>
+<p class="note" id="sub">Loading the daily numbers…</p>
+<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Removed with no answer</span><span><i class="sw" style="background:var(--accent-soft)"></i>Still waiting for an answer</span><span><i class="sw" style="background:transparent;border-top:2px dashed var(--ref);height:0;border-radius:0"></i>October average</span><span><i class="sw" style="background:transparent;border-left:2px dashed var(--mark);width:0;border-radius:0;height:12px"></i>Release</span></div>
+<div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+<figcaption>Metabase (Snowflake) · install tasks with a technician assigned, by slot day, from 1 Oct 2026 · refreshed each morning · <a href="./">daily numbers and releases</a></figcaption>
+</figure>
+<p>Release dates are marked so we can see whether the number moves after each one, and the chart refreshes every morning. It counts by slot day, so October reads 10.5% here against 10.6% by booking date in the table above.</p>
+
+<h2>What we've done</h2>
+<ol>
+<li><b>Sized the problem (23 Nov).</b> From the Booking-to-Install dashboard: how many bookings stall after a technician is assigned, across how many CSPs, and what happens to them once the system cancels them.</li>
+<li><b>Checked every nudge a CSP gets for a booking (26 Nov).</b> We listed each push notification and in-app update, and when it goes out. An in-app update also moves the booking's card to the top of the CSP's home page.</li>
+<li><b>Reframed the problem (26 Nov).</b> Design can't make every booking install, because stock, technicians and customers sit outside it. It can make sure every booking past its slot day gets an answer from the CSP: installed, rescheduled, or cancelled with a reason.</li>
+</ol>
+
+<h2>What we've understood so far</h2>
+<figure class="figure wide">
+<img src="img/silent-days.png" width="1344" height="430" alt="Timeline of what a CSP hears about a booking. On the slot day: an in-app reminder at 9 AM, then at 3 PM the last push notification and an in-app re-nudge if work hasn't started. Days 1 to 3: no push and no in-app update. Day 4: the system cancels the booking.">
+<figcaption>What a CSP hears about a booking, on and after the slot day</figcaption>
+</figure>
+<p>On the slot day the CSP gets an in-app reminder at 9 AM and, if work hasn't started, a re-nudge at 3 PM. The last push that reaches them also goes out at 3 PM. After that, nothing until the system cancels the booking.</p>
+<ul>
+<li><b>Nothing brings a missed booking back.</b> No message asks the CSP to reschedule or say what went wrong, and without a new update the booking's card is no longer brought to the top of their home page.</li>
+<li><b>The consequence is easy to miss.</b> Only a countdown on the booking card says the booking will be removed. No push or in-app update mentions it, so a CSP who doesn't open the app never sees it.</li>
+<li><b>CSPs already answer when a booking fails, just not every time.</b> In October they closed 1,841 tasks with a technician by reporting a reason, against 1,070 left silent until the system cancelled them.</li>
+<li><b>The customer waits through the same silence.</b> In October none of these customers got internet on the day they picked; the 106 installed later waited a median of 5.5 days past it.</li>
+<li><b>Sending the booking again rarely saves it.</b> Of October's 964 lost bookings, 36% found no eligible CSP and 32% found none that accepted in time, and 386 went back to the same CSP that let the first task lapse.</li>
+<li><b>Still unknown: why the slot day itself is missed.</b> Whether the CSP or technician knew the visit was due, and what stopped them, is what this week's calls will answer.</li>
+<li><b>Also unknown: does an early handoff get installed?</b> The plan counts a cancellation with a reason as a good answer because it hands the booking on, but today re-sent bookings rarely get installed. The handoff test below will tell us.</li>
+</ul>
+
+<h2>What we'll do next</h2>
+<p><b>First step, starting 27 Nov: two changes that fill the silent days, so every missed booking gets an answer.</b></p>
+<ol>
+<li><b>Follow up every missed slot day.</b> We'll add push notifications and in-app updates for bookings not installed on time. From the next morning, the booking is back at the top of the CSP's home page, asking for an answer: install, a new day, or a cancellation with a reason. The day before the system cancels it, the CSP gets a final warning.</li>
+<li><b>Make the consequences clear.</b> Every nudge spells out what happens if the CSP stays silent: the customer keeps waiting and the booking is cancelled. It also makes clear that cancelling with a reason is a fine answer.</li>
+</ol>
+<p><b>How we'll know it works:</b> bookings cancelled with no answer fall from 10.6% toward zero, every missed slot day gets an answer within a day, and installs stay at or above today's 63.1%.</p>
+<p>The full plan, ranked by expected outcome for the effort. Owner for every step: Design.</p>
+<div class="tablewrap wide"><table class="plan">
+<thead><tr><th scope="col">#</th><th scope="col">Action</th><th scope="col">Effort</th><th scope="col">Outcome</th><th scope="col">When</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>First step: push and in-app update after a missed slot day, asking for an answer, with the consequences and a final warning</td><td data-label="Effort">Low to medium: reuses the reschedule and decline flows</td><td data-label="Outcome">High: fills the 3 silent days</td><td data-label="When">Now · main test</td></tr>
+<tr><td>2</td><td>Show the CSP's payout at stake in those messages and beside the card's countdown</td><td data-label="Effort">Low: wording only</td><td data-label="Outcome">Medium to high</td><td data-label="When">Now · wording test</td></tr>
+<tr><td>3</td><td>Tapping the push opens the booking itself, not Home with reson and conci</td><td data-label="Effort">Low</td><td data-label="Outcome">Medium</td><td data-label="When">Now, with 1</td></tr>
+<tr><td>4</td><td>A cancellation with a reason hands the booking straight to a different CSP</td><td data-label="Effort">Medium: a routing rule</td><td data-label="Outcome">Medium to high, if handed-on bookings get installed</td><td data-label="When">Next · handoff test</td></tr>
+<tr><td>5</td><td>WhatsApp or SMS to the CSP owner if the push gets no response by evening</td><td data-label="Effort">Medium</td><td data-label="Outcome">High for CSPs who don't open the app</td><td data-label="When">Next · escalation test</td></tr>
+<tr><td>6</td><td>Nudge the technician directly</td><td data-label="Effort">Low to medium</td><td data-label="Outcome">Unknown</td><td data-label="When">If this week's calls show technicians didn't know</td></tr>
+<tr><td>7</td><td>Automated call on the last day: press 1 for today, 2 for a new time, 3 if they can't</td><td data-label="Effort">High</td><td data-label="Outcome">High for CSPs still silent</td><td data-label="When">If 1 and 5 leave many silent</td></tr>
+<tr><td>8</td><td>Lasting consequences for silence: bookings left unanswered count on the quality score, or mean fewer new bookings</td><td data-label="Effort">Low to build; needs a policy decision</td><td data-label="Outcome">Possibly the strongest</td><td data-label="When">Once answering is easy, after 1</td></tr>
+<tr><td>9</td><td>Manual calls to push for answer and understand why it's happening</td><td data-label="Effort">High, and doesn't scale</td><td data-label="Outcome">High per booking</td><td data-label="When">Last resort</td></tr>
+</tbody>
+</table></div>
+<p class="muted">Effort is our estimate; engineering to confirm.</p>
+<p>For CSPs who don't open the booking, 3, 5 and 7 escalate in turn. The push opens the booking, WhatsApp or SMS follows by evening, and an automated call comes on the last day. All three are automatic, so they scale, and none blocks the CSP's other work.</p>
+<p>Ruled out: a pop-up that blocks the app until the CSP acts. It would hold up their service, NetBox pickup and recharge work.</p>
+<p><b>How we'll test it.</b> November is already at 7.3% so far with nothing changed, so a before-and-after comparison would flatter us.</p>
+<ul>
+<li><b>Main test, from 30 Nov:</b> split the 309 CSPs in half, each with a similar mix of big and small CSPs. One half gets 1 to 3; the other keeps today's nudges. After about 3 weeks, we compare unanswered cancellations, answers within a day and installs.</li>
+<li><b>Wording test, inside the test half:</b> the consequence message alone versus one that also shows the payout. Taps give an early signal; installs within a day decide it.</li>
+<li><b>Escalation test, once 5 is built:</b> of the CSPs who haven't responded by evening, only half get WhatsApp or SMS, so we see what the second channel adds.</li>
+<li><b>Handoff test, once 4 is built:</b> half the bookings cancelled with a reason go straight to a different CSP, and half follow today's re-send. Today only 60 of October's 1,070 cancelled bookings were installed by a new CSP.</li>
+</ul>
+</article>
+<footer>
+<p>Copy of the solution doc as of 26 Nov 2026. The daily tracker chart updates every morning; <span id="src">last refresh pending</span>.</p>
+</footer>
+</main>
+<script src="tracker-chart.js"></script>
+<script>
+(function(){
+var T=window.Tracker;
+function set(id,v){document.getElementById(id).textContent=v}
+T.load().then(function(v){
+ var S=T.prepare(v[0]);
+ set('sub','October '+S.oct.p.toFixed(1)+'% · last 7 final days '+S.l7.p.toFixed(1)+'% · '+T.fmt(S.wait.n)+' still waiting for an answer · data to '+T.lab(S.last.d)+'. Hover a bar for the numbers.');
+ set('src','last refresh '+S.generated);
+ T.draw(document.getElementById('chart'),document.getElementById('tip'),S,v[1]);
+}).catch(function(){set('sub','Could not load the daily numbers.')});
+})();
+</script>
+</body>
+</html>
