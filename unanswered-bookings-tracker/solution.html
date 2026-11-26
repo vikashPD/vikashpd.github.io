@@ -76,10 +76,10 @@ footer p{margin:4px 0}
 <div class="eyebrow">Wiom · CSP install journey</div>
 <h1>Bookings that go unanswered after a technician is assigned: diagnosis and next steps</h1>
 <p class="byline">26 Nov 2026 · Design</p>
-<p class="lead">Once the slot day ends, the CSP gets no push and no in-app update for about 3 days, until the system cancels the booking. In that silence, 1 in 10 bookings with a technician gets no answer from the CSP: no install, no new time, no reason. In October that was 1,070 bookings, 964 of them never installed and ₹10.6 lakh lost. Our goal is that every booking past its slot day gets an answer within a day, and the first fix goes into a test on 30 Nov.</p>
+<p class="lead">Once the slot day ends, the CSP gets no push and no in-app update until the system cancels the booking 72 hours later. In that silence, 1 in 10 bookings with a technician gets no answer from the CSP: no install, no new time, no reason. In October that was 1,070 bookings, 964 of them never installed and ₹10.6 lakh lost. Our goal is that every booking past its slot day gets an answer within a day, and the first fix goes into a test on 30 Nov.</p>
 
 <h2>The problem</h2>
-<p>Every month, 7 to 11 of every 100 install tasks that get a technician get no answer from the CSP: no install, no new time, no reason. The system cancels them four days after the slot day, and by then the customer is usually gone.</p>
+<p>Every month, 7 to 11 of every 100 install tasks that get a technician get no answer from the CSP: no install, no new time, no reason. The system cancels them 72 hours after the slot day ends, and by then the customer is usually gone.</p>
 <div class="tablewrap"><table class="data">
 <thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">October (1–31 Oct)</th><th scope="col">November so far (6–18 Nov)</th></tr></thead>
 <tbody>
@@ -106,6 +106,7 @@ footer p{margin:4px 0}
 <li><b>Sized the problem (23 Nov).</b> From the Booking-to-Install dashboard: how many bookings stall after a technician is assigned, across how many CSPs, and what happens to them once the system cancels them.</li>
 <li><b>Checked every nudge a CSP gets for a booking (26 Nov).</b> We listed each push notification and in-app update, and when it goes out. An in-app update also moves the booking's card to the top of the CSP's home page.</li>
 <li><b>Reframed the problem (26 Nov).</b> Design can't make every booking install, because stock, technicians and customers sit outside it. It can make sure every booking past its slot day gets an answer from the CSP: installed, rescheduled, or cancelled with a reason.</li>
+<li><b>Checked the code (26 Nov).</b> Read the reminder, timeout, scoring and routing code in the backend and the CSP app, to confirm each finding and size each fix.</li>
 </ol>
 
 <h2>What we've understood so far</h2>
@@ -113,48 +114,50 @@ footer p{margin:4px 0}
 <img src="img/silent-days.png" width="1344" height="430" alt="Timeline of what a CSP hears about a booking. On the slot day: an in-app reminder at 9 AM, then at 3 PM the last push notification and an in-app re-nudge if work hasn't started. Days 1 to 3: no push and no in-app update. Day 4: the system cancels the booking.">
 <figcaption>What a CSP hears about a booking, on and after the slot day</figcaption>
 </figure>
-<p>On the slot day the CSP gets an in-app reminder at 9 AM and, if work hasn't started, a re-nudge at 3 PM. The last push that reaches them also goes out at 3 PM. After that, nothing until the system cancels the booking.</p>
+<p>On the slot day the CSP gets an in-app reminder at 9 AM and, if work hasn't started, a re-nudge at 3 PM. The last push that reaches them also goes out at 3 PM. Both reminders only pick bookings whose slot day is today, so from the next morning nothing reaches the CSP until the system cancels the booking.</p>
 <ul>
 <li><b>Nothing brings a missed booking back.</b> No message asks the CSP to reschedule or say what went wrong, and without a new update the booking's card is no longer brought to the top of their home page.</li>
-<li><b>The consequence is easy to miss.</b> Only a countdown on the booking card says the booking will be removed. No push or in-app update mentions it, so a CSP who doesn't open the app never sees it.</li>
+<li><b>The consequence is easy to miss.</b> Only a countdown on the booking card says the booking will be removed, and it appears only once the card turns red. No push or in-app update mentions it, so a CSP who doesn't open the app never sees it.</li>
+<li><b>Silence already costs the CSP, but nothing says so.</b> Under the scoring rule signed off in September, once a technician is assigned, a booking left to time out counts against the CSP's install score as a no-show, and installing late also counts as a miss. Moving the day once and installing on the new day counts as on time, and cancelling with any reason except "No one free to install it" doesn't count at all. No message or screen tells CSPs this. Engineering to confirm the no-show rule is live.</li>
+<li><b>Answering with a new day often fails.</b> After a missed slot the app offers the 3 days after the original slot date, but the server accepts only dates from tomorrow up to 3 days after the slot, and one change per booking. The day after a missed slot, 1 of the 3 dates offered is refused; the next day 2; on the third day all 3.</li>
 <li><b>CSPs already answer when a booking fails, just not every time.</b> In October they closed 1,841 tasks with a technician by reporting a reason, against 1,070 left silent until the system cancelled them.</li>
 <li><b>The customer waits through the same silence.</b> In October none of these customers got internet on the day they picked; the 106 installed later waited a median of 5.5 days past it.</li>
-<li><b>Sending the booking again rarely saves it.</b> Of October's 964 lost bookings, 36% found no eligible CSP and 32% found none that accepted in time, and 386 went back to the same CSP that let the first task lapse.</li>
+<li><b>Sending the booking again rarely saves it.</b> Of October's 964 lost bookings, 36% found no eligible CSP and 32% found none that accepted in time, and 386 went back to the same CSP that let the first task lapse. Routing is meant to stop exactly that (one assignment per CSP for each booking), so the live setting needs checking.</li>
 <li><b>Still unknown: why the slot day itself is missed.</b> Whether the CSP or technician knew the visit was due, and what stopped them, is what this week's calls will answer.</li>
-<li><b>Also unknown: does an early handoff get installed?</b> The plan counts a cancellation with a reason as a good answer because it hands the booking on, but today re-sent bookings rarely get installed. The handoff test below will tell us.</li>
+<li><b>Also unknown: does an early handoff get installed?</b> The plan counts a cancellation with a reason as a good answer because it re-sends the booking at once, but today re-sent bookings rarely get installed. The handoff check below will tell us.</li>
 </ul>
 
 <h2>What we'll do next</h2>
 <p><b>First step, starting 27 Nov: two changes that fill the silent days, so every missed booking gets an answer.</b></p>
 <ol>
-<li><b>Follow up every missed slot day.</b> We'll add push notifications and in-app updates for bookings not installed on time. From the next morning, the booking is back at the top of the CSP's home page, asking for an answer: install, a new day, or a cancellation with a reason. The day before the system cancels it, the CSP gets a final warning.</li>
-<li><b>Make the consequences clear.</b> Every nudge spells out what happens if the CSP stays silent: the customer keeps waiting and the booking is cancelled. It also makes clear that cancelling with a reason is a fine answer.</li>
+<li><b>Follow up every missed slot day.</b> We'll extend the 9 AM reminder to bookings past their slot day, with a push to the CSP and the technician that opens the booking. From the next morning, the booking is back at the top of the CSP's home page, asking for an answer: install, a new day, or a cancellation with a reason. The day before the system cancels it, the CSP gets a final warning. "Change day" will offer only dates the server accepts.</li>
+<li><b>Make the consequences clear.</b> Every nudge spells out what happens if the CSP stays silent: the customer keeps waiting, the booking is cancelled and it counts as a no-show on their score. It also makes clear that a new day keeps the install on time, and that cancelling with a reason doesn't count against them.</li>
 </ol>
 <p><b>How we'll know it works:</b> bookings cancelled with no answer fall from 10.6% toward zero, every missed slot day gets an answer within a day, and installs stay at or above today's 63.1%.</p>
 <p>The full plan, ranked by expected outcome for the effort. Owner for every step: Design.</p>
 <div class="tablewrap wide"><table class="plan">
 <thead><tr><th scope="col">#</th><th scope="col">Action</th><th scope="col">Effort</th><th scope="col">Outcome</th><th scope="col">When</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>First step: push and in-app update after a missed slot day, asking for an answer, with the consequences and a final warning</td><td data-label="Effort">Low to medium: reuses the reschedule and decline flows</td><td data-label="Outcome">High: fills the 3 silent days</td><td data-label="When">Now · main test</td></tr>
+<tr><td>1</td><td>First step: push and in-app update after a missed slot day, asking for an answer, with the consequences and a final warning</td><td data-label="Effort">Low: extends the 9 AM reminder, reuses the per-booking push (GROW-296) and fixes the app's date list</td><td data-label="Outcome">High: fills the 3 silent days</td><td data-label="When">Now · main test</td></tr>
 <tr><td>2</td><td>Show the CSP's payout at stake in those messages and beside the card's countdown</td><td data-label="Effort">Low: wording only</td><td data-label="Outcome">Medium to high</td><td data-label="When">Now · wording test</td></tr>
-<tr><td>3</td><td>Tapping the push opens the booking itself, not Home with reson and conci</td><td data-label="Effort">Low</td><td data-label="Outcome">Medium</td><td data-label="When">Now, with 1</td></tr>
-<tr><td>4</td><td>A cancellation with a reason hands the booking straight to a different CSP</td><td data-label="Effort">Medium: a routing rule</td><td data-label="Outcome">Medium to high, if handed-on bookings get installed</td><td data-label="When">Next · handoff test</td></tr>
+<tr><td>3</td><td>Tapping the push opens the booking itself, not Home with reson and conci</td><td data-label="Effort">Low: already built for the 3 PM push</td><td data-label="Outcome">Medium</td><td data-label="When">Now, with 1</td></tr>
+<tr><td>4</td><td>A cancellation with a reason hands the booking straight to a different CSP</td><td data-label="Effort">Already built: check why 386 went back to the same CSP</td><td data-label="Outcome">Medium to high, if handed-on bookings get installed</td><td data-label="When">Now · handoff check</td></tr>
 <tr><td>5</td><td>WhatsApp or SMS to the CSP owner if the push gets no response by evening</td><td data-label="Effort">Medium</td><td data-label="Outcome">High for CSPs who don't open the app</td><td data-label="When">Next · escalation test</td></tr>
-<tr><td>6</td><td>Nudge the technician directly</td><td data-label="Effort">Low to medium</td><td data-label="Outcome">Unknown</td><td data-label="When">If this week's calls show technicians didn't know</td></tr>
+<tr><td>6</td><td>Nudge the technician directly</td><td data-label="Effort">Low: technicians already get slot-day pushes</td><td data-label="Outcome">Unknown</td><td data-label="When">Now, with 1</td></tr>
 <tr><td>7</td><td>Automated call on the last day: press 1 for today, 2 for a new time, 3 if they can't</td><td data-label="Effort">High</td><td data-label="Outcome">High for CSPs still silent</td><td data-label="When">If 1 and 5 leave many silent</td></tr>
-<tr><td>8</td><td>Lasting consequences for silence: bookings left unanswered count on the quality score, or mean fewer new bookings</td><td data-label="Effort">Low to build; needs a policy decision</td><td data-label="Outcome">Possibly the strongest</td><td data-label="When">Once answering is easy, after 1</td></tr>
+<tr><td>8</td><td>Lasting consequences for silence: bookings left unanswered count on the quality score, or mean fewer new bookings</td><td data-label="Effort">Score part already exists (the no-show rule); fewer bookings needs a policy decision</td><td data-label="Outcome">Possibly the strongest</td><td data-label="When">Score now, with 2; bookings after 1</td></tr>
 <tr><td>9</td><td>Manual calls to push for answer and understand why it's happening</td><td data-label="Effort">High, and doesn't scale</td><td data-label="Outcome">High per booking</td><td data-label="When">Last resort</td></tr>
 </tbody>
 </table></div>
-<p class="muted">Effort is our estimate; engineering to confirm.</p>
+<p class="muted">Effort is checked against the code; engineering to confirm.</p>
 <p>For CSPs who don't open the booking, 3, 5 and 7 escalate in turn. The push opens the booking, WhatsApp or SMS follows by evening, and an automated call comes on the last day. All three are automatic, so they scale, and none blocks the CSP's other work.</p>
 <p>Ruled out: a pop-up that blocks the app until the CSP acts. It would hold up their service, NetBox pickup and recharge work.</p>
-<p><b>How we'll test it.</b> November is already at 7.3% so far with nothing changed, so a before-and-after comparison would flatter us.</p>
+<p><b>How we'll test it.</b> November is already at 7.3% so far, after slot-day nudges were added between 28 Oct and 6 Nov (a 3 PM re-nudge, a push per booking and the technician's own push), so a before-and-after comparison would mix those in and flatter us.</p>
 <ul>
 <li><b>Main test, from 30 Nov:</b> split the 309 CSPs in half, each with a similar mix of big and small CSPs. One half gets 1 to 3; the other keeps today's nudges. After about 3 weeks, we compare unanswered cancellations, answers within a day and installs.</li>
 <li><b>Wording test, inside the test half:</b> the consequence message alone versus one that also shows the payout. Taps give an early signal; installs within a day decide it.</li>
 <li><b>Escalation test, once 5 is built:</b> of the CSPs who haven't responded by evening, only half get WhatsApp or SMS, so we see what the second channel adds.</li>
-<li><b>Handoff test, once 4 is built:</b> half the bookings cancelled with a reason go straight to a different CSP, and half follow today's re-send. Today only 60 of October's 1,070 cancelled bookings were installed by a new CSP.</li>
+<li><b>Handoff check:</b> a cancellation with a reason already re-sends the booking at once, so we compare how often those bookings get installed by a new CSP with the ones the system cancels after 72 hours. Today only 60 of October's 1,070 cancelled bookings were installed by a new CSP.</li>
 </ul>
 </article>
 <footer>
