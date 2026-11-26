@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unanswered bookings tracker · Wiom CSP install journey</title>
+<meta name="description" content="Daily tracker of install bookings that go unanswered after a technician is assigned, with release dates marked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+h1{margin:6px 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
+.lead{margin:0;max-width:760px;color:var(--muted);font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.kpi{padding:16px 18px}
+.kpi .label{font-size:13px;color:var(--muted)}
+.kpi .value{font-size:28px;font-weight:700;margin-top:2px}
+.kpi .sub{font-size:13px;color:var(--muted)}
+.card{padding:20px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .note{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart{position:relative;overflow-x:auto}
+.chart svg{width:100%;min-width:760px;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:220px;display:none}
+.tip b{display:block;margin-bottom:4px}
+.releases{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.releases li{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:14px}
+.releases .when{font-weight:600}
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.waiting{color:var(--accent);font-weight:600}
+footer{font-size:13px;color:var(--muted)}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Wiom · CSP install journey</div>
+<h1>Bookings that go unanswered after a technician is assigned</h1>
+<p class="lead">Every booking past its slot day should get an answer from the CSP within a day: installed, rescheduled, or cancelled with a reason. This page tracks, for each slot day, the share of bookings with a technician that the system removed because nobody answered, and marks each release so we can see whether the number moves.</p>
+</header>
+
+<section class="kpis" aria-label="Summary">
+<div class="kpi"><div class="label">October baseline</div><div class="value" id="k-oct">–</div><div class="sub" id="k-oct-sub"></div></div>
+<div class="kpi"><div class="label">Last 7 final days</div><div class="value" id="k-last7">–</div><div class="sub" id="k-last7-sub"></div></div>
+<div class="kpi"><div class="label">Still waiting for an answer</div><div class="value" id="k-wait">–</div><div class="sub" id="k-wait-sub"></div></div>
+<div class="kpi"><div class="label">Target</div><div class="value">Near zero</div><div class="sub">removed with no answer, while installs hold at 63%+</div></div>
+</section>
+
+<section class="card">
+<h2>Removed with no answer, by slot day</h2>
+<p class="note" id="asof"></p>
+<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Removed with no answer</span><span><i class="sw" style="background:var(--accent-soft)"></i>Still waiting for an answer</span><span><i class="sw" style="background:transparent;border-top:2px dashed var(--ref);height:0;border-radius:0"></i>October average</span><span><i class="sw" style="background:transparent;border-left:2px dashed var(--mark);width:0;border-radius:0;height:12px"></i>Release</span></div>
+<div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+<p class="note">A slot day is final 4 days later, when the system removes bookings that got no answer. Until then its bar shows how many are still waiting.</p>
+</section>
+
+<section class="card">
+<h2>Releases</h2>
+<ul class="releases" id="releases"></ul>
+</section>
+
+<section class="card">
+<h2>Daily numbers</h2>
+<p class="note">Install tasks that reached Technician Assigned, by slot day, newest first.</p>
+<div class="tablewrap"><table id="table"><thead><tr><th scope="col">Slot day</th><th scope="col">With a technician</th><th scope="col">Installed</th><th scope="col">Closed with a reason</th><th scope="col">Customer cancelled</th><th scope="col">Removed with no answer</th><th scope="col">Share removed</th><th scope="col">Still waiting</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<footer>
+<p id="src"></p>
+<p>Refreshed every morning around 10:45 AM IST. October is counted by slot day here (10.5%); counted by booking date it is 10.6%.</p>
+</footer>
+</main>
+<script>
+(function(){
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dn(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5}
+function iso(n){return new Date(n*864e5).toISOString().slice(0,10)}
+function lab(s){return (+s.slice(8,10))+' '+MON[+s.slice(5,7)-1]}
+function pct(a,b){return b?100*a/b:0}
+function fmt(n){return n.toLocaleString('en-IN')}
+function sum(rs,k){return rs.reduce(function(s,r){return s+r[k]},0)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(t,rel){
+ var rows=t.rows.slice().sort(function(a,b){return a.d<b.d?-1:1});
+ var oct=rows.filter(function(r){return r.d.slice(0,7)==='2026-10'});
+ var octA=sum(oct,'assigned'),octN=sum(oct,'no_answer'),octP=pct(octN,octA);
+ // A slot day is final once the system has had 4 days to remove its unanswered bookings.
+ var genDay=dn(new Date(t.generated_at).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}));
+ rows.forEach(function(r){r.final=genDay-dn(r.d)>=4});
+ var shown=rows.filter(function(r){return r.d>='2026-11-01'});
+ var fin=shown.filter(function(r){return r.final});
+ var l7=fin.slice(-7),l7A=sum(l7,'assigned'),l7N=sum(l7,'no_answer');
+ var wait=shown.filter(function(r){return !r.final&&r.open_now>0});
+ var last=rows[rows.length-1];
+ document.getElementById('k-oct').textContent=octP.toFixed(1)+'%';
+ document.getElementById('k-oct-sub').textContent=fmt(octN)+' of '+fmt(octA)+' bookings with a technician';
+ document.getElementById('k-last7').textContent=pct(l7N,l7A).toFixed(1)+'%';
+ document.getElementById('k-last7-sub').textContent=l7.length?(fmt(l7N)+' of '+fmt(l7A)+' · '+lab(l7[0].d)+' to '+lab(l7[l7.length-1].d)):'';
+ document.getElementById('k-wait').textContent=fmt(sum(wait,'open_now'));
+ document.getElementById('k-wait-sub').textContent=wait.length?('bookings from slot days '+lab(wait[0].d)+' to '+lab(wait[wait.length-1].d)):'none right now';
+ document.getElementById('asof').textContent='Data to '+lab(last.d)+'. Hover a bar for the numbers.';
+ document.getElementById('src').textContent='Source: '+t.source+'. Last refresh: '+new Date(t.generated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST.';
+ // chart
+ var start=dn('2026-11-01'),end=Math.max(dn(last.d),Math.max.apply(null,rel.map(function(e){return dn(e.d)})))+10;
+ var span=end-start+1,W=960,H=360,x0=48,plotW=W-x0-16,y0=44,yB=310,bw=plotW/span;
+ var peak=Math.max(15,Math.max.apply(null,shown.map(function(r){return pct(r.no_answer+r.open_now,r.assigned)})));
+ var ymax=Math.ceil(peak/5)*5;
+ function xOf(s){return x0+(dn(s)-start)*bw}
+ function yOf(v){return yB-v/ymax*(yB-y0)}
+ var g=[];
+ for(var v=0;v<=ymax;v+=5){g.push('<line x1="'+x0+'" x2="'+(x0+plotW)+'" y1="'+yOf(v)+'" y2="'+yOf(v)+'" stroke="var(--grid)"/><text x="'+(x0-8)+'" y="'+(yOf(v)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+v+'%</text>')}
+ var bars=shown.map(function(r,i){var a=pct(r.no_answer,r.assigned),w=r.final?0:pct(r.open_now,r.assigned),x=xOf(r.d)+1,bwid=Math.max(bw-2,1);
+  return '<rect x="'+x+'" y="'+yOf(a)+'" width="'+bwid+'" height="'+(yB-yOf(a))+'" fill="var(--accent)" rx="2"/>'+(w>0?'<rect x="'+x+'" y="'+yOf(a+w)+'" width="'+bwid+'" height="'+(yOf(a)-yOf(a+w))+'" fill="var(--accent-soft)" rx="2"/>':'')}).join('');
+ var octLine='<line x1="'+x0+'" x2="'+(x0+plotW)+'" y1="'+yOf(octP)+'" y2="'+yOf(octP)+'" stroke="var(--ref)" stroke-dasharray="5 4"/><text x="'+(x0+plotW)+'" y="'+(yOf(octP)-6)+'" text-anchor="end" font-size="12" fill="var(--muted)">October average '+octP.toFixed(1)+'%</text>';
+ var marks=rel.map(function(e,k){var x=xOf(e.d)+bw/2;return '<line x1="'+x+'" x2="'+x+'" y1="'+(y0-8+k*16)+'" y2="'+yB+'" stroke="var(--mark)" stroke-dasharray="2 3"/><text x="'+(x+5)+'" y="'+(y0+2+k*16)+'" font-size="12" fill="var(--ink)">'+esc(lab(e.d)+' · '+e.label)+'</text>'}).join('');
+ var ticks=[];for(var n=start;n<=end;n+=7){var s=iso(n);ticks.push('<text x="'+(xOf(s)+bw/2)+'" y="'+(yB+20)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+lab(s)+'</text>')}
+ var hits=shown.map(function(r,i){return '<rect data-i="'+i+'" x="'+xOf(r.d)+'" y="'+y0+'" width="'+bw+'" height="'+(yB-y0)+'" fill="transparent"/>'}).join('');
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Share of bookings with a technician removed with no answer, by slot day, with release dates marked">'+g.join('')+bars+octLine+marks+'<line x1="'+x0+'" x2="'+(x0+plotW)+'" y1="'+yB+'" y2="'+yB+'" stroke="var(--ref)"/>'+ticks.join('')+hits+'</svg>';
+ var box=document.getElementById('chart');box.insertAdjacentHTML('afterbegin',svg);
+ var tip=document.getElementById('tip');
+ box.querySelectorAll('rect[data-i]').forEach(function(el){
+  el.addEventListener('mousemove',function(ev){var r=shown[+el.getAttribute('data-i')],b=box.getBoundingClientRect();
+   tip.innerHTML='<b>'+lab(r.d)+'</b>'+fmt(r.assigned)+' with a technician<br>'+fmt(r.installed)+' installed · '+fmt(r.csp_reason)+' closed with a reason<br>'+fmt(r.no_answer)+' removed with no answer ('+pct(r.no_answer,r.assigned).toFixed(1)+'%)'+(!r.final&&r.open_now?'<br>'+fmt(r.open_now)+' still waiting for an answer':'');
+   tip.style.display='block';var x=ev.clientX-b.left+14,y=ev.clientY-b.top+14;if(x+240>b.width)x=ev.clientX-b.left-250;tip.style.left=x+'px';tip.style.top=y+'px'});
+  el.addEventListener('mouseleave',function(){tip.style.display='none'})});
+ // releases
+ document.getElementById('releases').innerHTML=rel.map(function(e){return '<li><span class="when">'+esc(lab(e.d))+'</span><span><b>'+esc(e.label)+'</b><br><span class="note">'+esc(e.detail||'')+'</span></span></li>'}).join('');
+ // table
+ document.querySelector('#table tbody').innerHTML=rows.slice().reverse().map(function(r){return '<tr><td>'+lab(r.d)+'</td><td>'+fmt(r.assigned)+'</td><td>'+fmt(r.installed)+'</td><td>'+fmt(r.csp_reason)+'</td><td>'+fmt(r.customer_cancelled)+'</td><td>'+fmt(r.no_answer)+'</td><td>'+(r.final?pct(r.no_answer,r.assigned).toFixed(1)+'%':'–')+'</td><td class="'+(!r.final&&r.open_now?'waiting':'')+'">'+(r.final?'–':fmt(r.open_now))+'</td></tr>'}).join('');
+}
+Promise.all([fetch('data/tracker.json',{cache:'no-store'}).then(function(r){return r.json()}),fetch('data/releases.json',{cache:'no-store'}).then(function(r){return r.json()})])
+ .then(function(v){render(v[0],v[1])})
+ .catch(function(){document.getElementById('asof').textContent='Could not load the data files.'});
+})();
+</script>
+</body>
+</html>

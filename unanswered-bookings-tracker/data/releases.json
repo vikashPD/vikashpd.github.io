@@ -1,0 +1,12 @@
+[
+ {
+  "d": "2026-11-27",
+  "label": "CleverTap nudges live",
+  "detail": "Daily 10 AM push to every CSP with a missed-slot booking, opening the oldest one (GROW-296)"
+ },
+ {
+  "d": "2026-11-28",
+  "label": "App update live",
+  "detail": "Booking asks the CSP for an answer: install, a new day, or cancel with a reason"
+ }
+]

@@ -1,0 +1,510 @@
+{
+ "generated_at": "2026-11-26T19:35:00+05:30",
+ "source": "Wiom Metabase (Snowflake): install tasks that reached Technician Assigned, grouped by slot day",
+ "rows": [
+  {
+   "d": "2026-10-01",
+   "assigned": 264,
+   "installed": 170,
+   "csp_reason": 50,
+   "customer_cancelled": 19,
+   "no_answer": 19,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-02",
+   "assigned": 324,
+   "installed": 195,
+   "csp_reason": 66,
+   "customer_cancelled": 10,
+   "no_answer": 46,
+   "open_now": 1
+  },
+  {
+   "d": "2026-10-03",
+   "assigned": 322,
+   "installed": 196,
+   "csp_reason": 62,
+   "customer_cancelled": 9,
+   "no_answer": 48,
+   "open_now": 1
+  },
+  {
+   "d": "2026-10-04",
+   "assigned": 319,
+   "installed": 198,
+   "csp_reason": 69,
+   "customer_cancelled": 11,
+   "no_answer": 38,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-05",
+   "assigned": 295,
+   "installed": 190,
+   "csp_reason": 56,
+   "customer_cancelled": 9,
+   "no_answer": 35,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-06",
+   "assigned": 275,
+   "installed": 174,
+   "csp_reason": 55,
+   "customer_cancelled": 9,
+   "no_answer": 34,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-07",
+   "assigned": 312,
+   "installed": 183,
+   "csp_reason": 69,
+   "customer_cancelled": 10,
+   "no_answer": 44,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-08",
+   "assigned": 262,
+   "installed": 170,
+   "csp_reason": 45,
+   "customer_cancelled": 17,
+   "no_answer": 26,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-09",
+   "assigned": 263,
+   "installed": 160,
+   "csp_reason": 46,
+   "customer_cancelled": 12,
+   "no_answer": 40,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-10",
+   "assigned": 261,
+   "installed": 149,
+   "csp_reason": 51,
+   "customer_cancelled": 16,
+   "no_answer": 40,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-11",
+   "assigned": 341,
+   "installed": 201,
+   "csp_reason": 68,
+   "customer_cancelled": 20,
+   "no_answer": 44,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-12",
+   "assigned": 312,
+   "installed": 170,
+   "csp_reason": 69,
+   "customer_cancelled": 18,
+   "no_answer": 48,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-13",
+   "assigned": 294,
+   "installed": 185,
+   "csp_reason": 53,
+   "customer_cancelled": 18,
+   "no_answer": 33,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-14",
+   "assigned": 316,
+   "installed": 209,
+   "csp_reason": 61,
+   "customer_cancelled": 12,
+   "no_answer": 28,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-15",
+   "assigned": 304,
+   "installed": 168,
+   "csp_reason": 55,
+   "customer_cancelled": 21,
+   "no_answer": 47,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-16",
+   "assigned": 333,
+   "installed": 198,
+   "csp_reason": 64,
+   "customer_cancelled": 23,
+   "no_answer": 42,
+   "open_now": 1
+  },
+  {
+   "d": "2026-10-17",
+   "assigned": 341,
+   "installed": 229,
+   "csp_reason": 65,
+   "customer_cancelled": 14,
+   "no_answer": 29,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-18",
+   "assigned": 372,
+   "installed": 248,
+   "csp_reason": 62,
+   "customer_cancelled": 20,
+   "no_answer": 37,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-19",
+   "assigned": 275,
+   "installed": 191,
+   "csp_reason": 50,
+   "customer_cancelled": 10,
+   "no_answer": 15,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-20",
+   "assigned": 299,
+   "installed": 206,
+   "csp_reason": 61,
+   "customer_cancelled": 12,
+   "no_answer": 19,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-21",
+   "assigned": 275,
+   "installed": 179,
+   "csp_reason": 51,
+   "customer_cancelled": 16,
+   "no_answer": 25,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-22",
+   "assigned": 273,
+   "installed": 175,
+   "csp_reason": 57,
+   "customer_cancelled": 15,
+   "no_answer": 23,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-23",
+   "assigned": 330,
+   "installed": 208,
+   "csp_reason": 70,
+   "customer_cancelled": 20,
+   "no_answer": 30,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-24",
+   "assigned": 312,
+   "installed": 207,
+   "csp_reason": 65,
+   "customer_cancelled": 11,
+   "no_answer": 24,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-25",
+   "assigned": 412,
+   "installed": 277,
+   "csp_reason": 67,
+   "customer_cancelled": 31,
+   "no_answer": 33,
+   "open_now": 1
+  },
+  {
+   "d": "2026-10-26",
+   "assigned": 407,
+   "installed": 268,
+   "csp_reason": 71,
+   "customer_cancelled": 22,
+   "no_answer": 43,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-27",
+   "assigned": 377,
+   "installed": 255,
+   "csp_reason": 73,
+   "customer_cancelled": 17,
+   "no_answer": 28,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-28",
+   "assigned": 346,
+   "installed": 207,
+   "csp_reason": 74,
+   "customer_cancelled": 24,
+   "no_answer": 33,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-29",
+   "assigned": 334,
+   "installed": 218,
+   "csp_reason": 63,
+   "customer_cancelled": 16,
+   "no_answer": 28,
+   "open_now": 1
+  },
+  {
+   "d": "2026-10-30",
+   "assigned": 304,
+   "installed": 173,
+   "csp_reason": 71,
+   "customer_cancelled": 25,
+   "no_answer": 29,
+   "open_now": 0
+  },
+  {
+   "d": "2026-10-31",
+   "assigned": 363,
+   "installed": 249,
+   "csp_reason": 61,
+   "customer_cancelled": 24,
+   "no_answer": 27,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-01",
+   "assigned": 461,
+   "installed": 308,
+   "csp_reason": 69,
+   "customer_cancelled": 37,
+   "no_answer": 43,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-02",
+   "assigned": 376,
+   "installed": 246,
+   "csp_reason": 68,
+   "customer_cancelled": 20,
+   "no_answer": 38,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-03",
+   "assigned": 319,
+   "installed": 217,
+   "csp_reason": 55,
+   "customer_cancelled": 17,
+   "no_answer": 26,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-04",
+   "assigned": 330,
+   "installed": 237,
+   "csp_reason": 42,
+   "customer_cancelled": 16,
+   "no_answer": 32,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-05",
+   "assigned": 294,
+   "installed": 191,
+   "csp_reason": 54,
+   "customer_cancelled": 13,
+   "no_answer": 33,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-06",
+   "assigned": 262,
+   "installed": 184,
+   "csp_reason": 42,
+   "customer_cancelled": 12,
+   "no_answer": 21,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-07",
+   "assigned": 267,
+   "installed": 180,
+   "csp_reason": 47,
+   "customer_cancelled": 13,
+   "no_answer": 24,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-08",
+   "assigned": 213,
+   "installed": 128,
+   "csp_reason": 52,
+   "customer_cancelled": 7,
+   "no_answer": 23,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-09",
+   "assigned": 222,
+   "installed": 143,
+   "csp_reason": 28,
+   "customer_cancelled": 20,
+   "no_answer": 24,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-10",
+   "assigned": 333,
+   "installed": 224,
+   "csp_reason": 65,
+   "customer_cancelled": 20,
+   "no_answer": 20,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-11",
+   "assigned": 287,
+   "installed": 200,
+   "csp_reason": 43,
+   "customer_cancelled": 18,
+   "no_answer": 22,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-12",
+   "assigned": 292,
+   "installed": 204,
+   "csp_reason": 48,
+   "customer_cancelled": 14,
+   "no_answer": 20,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-13",
+   "assigned": 308,
+   "installed": 220,
+   "csp_reason": 50,
+   "customer_cancelled": 16,
+   "no_answer": 16,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-14",
+   "assigned": 333,
+   "installed": 219,
+   "csp_reason": 58,
+   "customer_cancelled": 19,
+   "no_answer": 29,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-15",
+   "assigned": 358,
+   "installed": 239,
+   "csp_reason": 63,
+   "customer_cancelled": 24,
+   "no_answer": 26,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-16",
+   "assigned": 297,
+   "installed": 200,
+   "csp_reason": 47,
+   "customer_cancelled": 18,
+   "no_answer": 28,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-17",
+   "assigned": 295,
+   "installed": 202,
+   "csp_reason": 60,
+   "customer_cancelled": 10,
+   "no_answer": 17,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-18",
+   "assigned": 272,
+   "installed": 200,
+   "csp_reason": 40,
+   "customer_cancelled": 12,
+   "no_answer": 18,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-19",
+   "assigned": 309,
+   "installed": 205,
+   "csp_reason": 51,
+   "customer_cancelled": 22,
+   "no_answer": 30,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-20",
+   "assigned": 245,
+   "installed": 169,
+   "csp_reason": 43,
+   "customer_cancelled": 11,
+   "no_answer": 21,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-21",
+   "assigned": 241,
+   "installed": 164,
+   "csp_reason": 38,
+   "customer_cancelled": 17,
+   "no_answer": 17,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-22",
+   "assigned": 298,
+   "installed": 220,
+   "csp_reason": 43,
+   "customer_cancelled": 9,
+   "no_answer": 22,
+   "open_now": 0
+  },
+  {
+   "d": "2026-11-23",
+   "assigned": 292,
+   "installed": 205,
+   "csp_reason": 54,
+   "customer_cancelled": 11,
+   "no_answer": 0,
+   "open_now": 20
+  },
+  {
+   "d": "2026-11-24",
+   "assigned": 276,
+   "installed": 200,
+   "csp_reason": 38,
+   "customer_cancelled": 14,
+   "no_answer": 0,
+   "open_now": 22
+  },
+  {
+   "d": "2026-11-25",
+   "assigned": 286,
+   "installed": 195,
+   "csp_reason": 49,
+   "customer_cancelled": 16,
+   "no_answer": 0,
+   "open_now": 25
+  }
+ ]
+}
