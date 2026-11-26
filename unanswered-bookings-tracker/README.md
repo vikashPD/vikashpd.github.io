@@ -19,18 +19,20 @@ Live pages:
 | `data/releases.json` | The release markers on the chart. |
 | `data/target.json` | The target the chart highlights: the share to reach and by when (5% by 30 Dec 2026). |
 | `query.sql` | The query that produces `data/tracker.json` (Wiom Metabase, Snowflake database 113). |
+| `scripts/refresh_from_metabase.py` | Runs the query with a Metabase API key and rewrites `data/tracker.json`. |
 
 ## How it updates
 
-Every morning at about 10:45 AM IST a scheduled Claude task runs `query.sql` in Wiom's Metabase, rewrites `data/tracker.json` and pushes it here. GitHub Pages then republishes the page.
+Nobody's computer needs to be on.
 
-## Add a release marker
+1. Every morning at about 9:45 AM IST the GitHub Action `.github/workflows/refresh-unanswered-tracker.yml` runs `scripts/refresh_from_metabase.py`. It runs `query.sql` in Wiom's Metabase with an API key, checks the result, rewrites `data/tracker.json` and republishes the page. If the result looks wrong (too few days, missing columns, odd counts) it stops and leaves the last good data in place, and the run shows as failed in the Actions tab.
+2. At about 11:15 AM IST a scheduled Claude task copies the same numbers into the chart in the solution doc.
 
-Add an entry to `data/releases.json`:
+### One-time setup
 
-```json
-{"d": "2026-12-05", "label": "Short name", "detail": "One line on what shipped"}
-```
+Add a repository secret named `METABASE_API_KEY` (Settings → Secrets and variables → Actions → New repository secret). The key is created in Metabase under Admin settings → Authentication → API keys, and its group needs permission to run SQL on the Snowflake database (Metabase database 113). Until the secret exists, the Action skips without changing anything.
+
+To run it straight away: Actions → Refresh unanswered bookings tracker → Run workflow.
 
 ## Change the target
 
