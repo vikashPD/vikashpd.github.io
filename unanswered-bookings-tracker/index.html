@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d}
-@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2}}
+:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d;--target:#15803d;--target-soft:rgba(22,163,74,.13);--target-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2;--target:#4ade80;--target-soft:rgba(74,222,128,.14);--target-ink:#0b1f12}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 main{max-width:1080px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:24px}
@@ -28,8 +28,10 @@ h1{margin:6px 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.chart{position:relative;overflow-x:auto}
-.chart svg{width:100%;min-width:760px;height:auto;display:block}
+.chart{position:relative;margin-top:8px}
+.kpi.goal{border-color:var(--target);background:linear-gradient(var(--target-soft),var(--target-soft)),var(--card);box-shadow:inset 4px 0 0 var(--target)}
+.kpi.goal .label{color:var(--ink);font-weight:600}
+.legend .goal{color:var(--ink);font-weight:600}
 .tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:220px;display:none}
 .tip b{display:block;margin-bottom:4px}
 .releases{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -62,15 +64,15 @@ nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)
 <div class="kpi"><div class="label">October baseline</div><div class="value" id="k-oct">–</div><div class="sub" id="k-oct-sub"></div></div>
 <div class="kpi"><div class="label">Last 7 final days</div><div class="value" id="k-last7">–</div><div class="sub" id="k-last7-sub"></div></div>
 <div class="kpi"><div class="label">Still waiting for an answer</div><div class="value" id="k-wait">–</div><div class="sub" id="k-wait-sub"></div></div>
-<div class="kpi"><div class="label">Target</div><div class="value">Near zero</div><div class="sub">removed with no answer, while installs hold at 63%+</div></div>
+<div class="kpi goal"><div class="label" id="k-tgt-label">Target</div><div class="value" id="k-tgt">–</div><div class="sub">removed with no answer, then on toward near zero, while installs hold at 63%+</div></div>
 </section>
 
 <section class="card">
 <h2>Removed with no answer, by slot day</h2>
 <p class="note" id="asof"></p>
-<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Removed with no answer</span><span><i class="sw" style="background:var(--accent-soft)"></i>Still waiting for an answer</span><span><i class="sw" style="background:transparent;border-top:2px dashed var(--ref);height:0;border-radius:0"></i>October average</span><span><i class="sw" style="background:transparent;border-left:2px dashed var(--mark);width:0;border-radius:0;height:12px"></i>Release</span></div>
+<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Removed with no answer</span><span><i class="sw" style="background:var(--accent-soft)"></i>Still waiting for an answer</span><span><i class="sw" style="background:transparent;border-top:2px dashed var(--ref);height:0;border-radius:0"></i>October average</span><span><i class="sw" style="background:transparent;border-left:2px dashed var(--mark);width:0;border-radius:0;height:12px"></i>Release</span><span class="goal" id="lg-goal" hidden><i class="sw" style="background:var(--target);transform:rotate(45deg) scale(.8);border-radius:2px"></i><span id="lg-target"></span></span></div>
 <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
-<p class="note">A slot day is final 4 days later, when the system removes bookings that got no answer. Until then its bar shows how many are still waiting.</p>
+<p class="note">Scroll the chart sideways to see more days. A slot day is final 4 days later, when the system removes bookings that got no answer; until then its bar shows how many are still waiting.</p>
 </section>
 
 <section class="card">
@@ -95,7 +97,7 @@ nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)
 var T=window.Tracker,lab=T.lab,fmt=T.fmt,pct=T.pct,esc=T.esc;
 function set(id,v){document.getElementById(id).textContent=v}
 T.load().then(function(v){
- var t=v[0],rel=v[1],S=T.prepare(t),l7=S.l7.rows,w=S.wait.rows;
+ var t=v[0],rel=v[1],tg=v[2],S=T.prepare(t),l7=S.l7.rows,w=S.wait.rows;
  set('k-oct',S.oct.p.toFixed(1)+'%');
  set('k-oct-sub',fmt(S.oct.n)+' of '+fmt(S.oct.a)+' bookings with a technician');
  set('k-last7',S.l7.p.toFixed(1)+'%');
@@ -104,7 +106,8 @@ T.load().then(function(v){
  set('k-wait-sub',w.length?('bookings from slot days '+lab(w[0].d)+' to '+lab(w[w.length-1].d)):'none right now');
  set('asof','Data to '+lab(S.last.d)+'. Hover a bar for the numbers.');
  set('src','Source: '+S.source+'. Last refresh: '+S.generated+'.');
- T.draw(document.getElementById('chart'),document.getElementById('tip'),S,rel);
+ if(tg){set('k-tgt-label','Target by '+lab(tg.d));set('k-tgt',tg.value+'%');set('lg-target',T.targetText(tg));document.getElementById('lg-goal').hidden=false}
+ T.draw(document.getElementById('chart'),document.getElementById('tip'),S,rel,tg);
  document.getElementById('releases').innerHTML=rel.map(function(e){return '<li><span class="when">'+esc(lab(e.d))+'</span><span><b>'+esc(e.label)+'</b><br><span class="note">'+esc(e.detail||'')+'</span></span></li>'}).join('');
  document.querySelector('#table tbody').innerHTML=S.rows.slice().reverse().map(function(r){return '<tr><td>'+lab(r.d)+'</td><td>'+fmt(r.assigned)+'</td><td>'+fmt(r.installed)+'</td><td>'+fmt(r.csp_reason)+'</td><td>'+fmt(r.customer_cancelled)+'</td><td>'+fmt(r.no_answer)+'</td><td>'+(r.final?pct(r.no_answer,r.assigned).toFixed(1)+'%':'–')+'</td><td class="'+(!r.final&&r.open_now?'waiting':'')+'">'+(r.final?'–':fmt(r.open_now))+'</td></tr>'}).join('');
 }).catch(function(){set('asof','Could not load the data files.')});

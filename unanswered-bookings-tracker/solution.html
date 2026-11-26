@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d}
-@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2}}
+:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d;--target:#15803d;--target-soft:rgba(22,163,74,.13);--target-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2;--target:#4ade80;--target-soft:rgba(74,222,128,.14);--target-ink:#0b1f12}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
 main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
@@ -52,8 +52,8 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0 6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.chart{position:relative;overflow-x:auto}
-.chart svg{width:100%;min-width:760px;height:auto;display:block}
+.chart{position:relative;margin-top:8px}
+.legend .goal{color:var(--ink);font-weight:600}
 .tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:220px;display:none}
 .tip b{display:block;margin-bottom:4px}
 .chartcard figcaption a{white-space:nowrap}
@@ -95,7 +95,7 @@ footer p{margin:4px 0}
 <figure class="chartcard wide">
 <p class="chart-title">Removed with no answer, by slot day</p>
 <p class="note" id="sub">Loading the daily numbers…</p>
-<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Removed with no answer</span><span><i class="sw" style="background:var(--accent-soft)"></i>Still waiting for an answer</span><span><i class="sw" style="background:transparent;border-top:2px dashed var(--ref);height:0;border-radius:0"></i>October average</span><span><i class="sw" style="background:transparent;border-left:2px dashed var(--mark);width:0;border-radius:0;height:12px"></i>Release</span></div>
+<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Removed with no answer</span><span><i class="sw" style="background:var(--accent-soft)"></i>Still waiting for an answer</span><span><i class="sw" style="background:transparent;border-top:2px dashed var(--ref);height:0;border-radius:0"></i>October average</span><span><i class="sw" style="background:transparent;border-left:2px dashed var(--mark);width:0;border-radius:0;height:12px"></i>Release</span><span class="goal" id="lg-goal" hidden><i class="sw" style="background:var(--target);transform:rotate(45deg) scale(.8);border-radius:2px"></i><span id="lg-target"></span></span></div>
 <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
 <figcaption>Metabase (Snowflake) · install tasks with a technician assigned, by slot day, from 1 Oct 2026 · refreshed each morning · <a href="./">daily numbers and releases</a></figcaption>
 </figure>
@@ -168,9 +168,10 @@ var T=window.Tracker;
 function set(id,v){document.getElementById(id).textContent=v}
 T.load().then(function(v){
  var S=T.prepare(v[0]);
- set('sub','October '+S.oct.p.toFixed(1)+'% · last 7 final days '+S.l7.p.toFixed(1)+'% · '+T.fmt(S.wait.n)+' still waiting for an answer · data to '+T.lab(S.last.d)+'. Hover a bar for the numbers.');
+ set('sub','October '+S.oct.p.toFixed(1)+'% · last 7 final days '+S.l7.p.toFixed(1)+'% · '+T.fmt(S.wait.n)+' still waiting for an answer · data to '+T.lab(S.last.d)+'. Hover a bar for the numbers; scroll sideways for more days.');
  set('src','last refresh '+S.generated);
- T.draw(document.getElementById('chart'),document.getElementById('tip'),S,v[1]);
+ if(v[2]){set('lg-target',T.targetText(v[2]));document.getElementById('lg-goal').hidden=false}
+ T.draw(document.getElementById('chart'),document.getElementById('tip'),S,v[1],v[2]);
 }).catch(function(){set('sub','Could not load the daily numbers.')});
 })();
 </script>

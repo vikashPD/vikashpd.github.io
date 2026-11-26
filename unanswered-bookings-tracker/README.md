@@ -17,6 +17,7 @@ Live pages:
 | `img/silent-days.png` | The timeline in the solution page: what a CSP hears about a booking on and after the slot day. |
 | `data/tracker.json` | One row per slot day: tasks with a technician, installed, closed with a reason, customer cancelled, removed with no answer, still waiting. |
 | `data/releases.json` | The release markers on the chart. |
+| `data/target.json` | The target the chart highlights: the share to reach and by when (5% by 30 Dec 2026). |
 | `query.sql` | The query that produces `data/tracker.json` (Wiom Metabase, Snowflake database 113). |
 
 ## How it updates
@@ -31,8 +32,17 @@ Add an entry to `data/releases.json`:
 {"d": "2026-12-05", "label": "Short name", "detail": "One line on what shipped"}
 ```
 
+## Change the target
+
+Edit `data/target.json`. `value` is the share removed with no answer, in percent; `d` is the date to reach it by:
+
+```json
+{"d": "2026-12-30", "value": 5}
+```
+
 ## Reading the numbers
 
 - A slot day is final 4 days later, when the system removes bookings that got no answer. Until then its bar shows how many are still waiting.
 - October is counted by slot day here (10.5%). Counted by booking date it is 10.6%.
-- Target: near zero bookings removed with no answer, while installs hold at 63% or more of tasks with a technician.
+- Target: 5% removed with no answer by 30 Dec 2026, then on toward near zero, while installs hold at 63% or more of tasks with a technician.
+- The chart scrolls sideways and opens on the latest days; October is to the left.
