@@ -7,12 +7,13 @@
 <meta name="description" content="Daily tracker of install bookings that go unanswered after a technician is assigned, with release dates marked.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-nav.css?v=1">
 <style>
 :root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--grid:#eceef2;--accent:#2563eb;--accent-soft:rgba(37,99,235,.28);--ref:#8a909c;--mark:#3f444d;--target:#15803d;--target-soft:rgba(22,163,74,.13);--target-ink:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--grid:#262932;--accent:#6b9bff;--accent-soft:rgba(107,155,255,.32);--ref:#8a909c;--mark:#c3c8d2;--target:#4ade80;--target-soft:rgba(74,222,128,.14);--target-ink:#0b1f12}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-main{max-width:1080px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:24px}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:24px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
 h1{margin:6px 0 8px;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
 .lead{margin:0;max-width:760px;color:var(--muted);font-size:16px}
@@ -45,10 +46,9 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 td.waiting{color:var(--accent);font-weight:600}
 footer{font-size:13px;color:var(--muted)}
 footer p{margin:4px 0}
-nav.top{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
-nav.top a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none}
-nav.top a:hover{color:var(--ink)}
-nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+/* The tabs come from site-nav.css; this keeps the space below them the same as on the other pages. */
+main>nav.top{margin-bottom:-4px}
+@media (max-width:640px){main{padding:16px 10px 48px}}
 </style>
 </head>
 <body>
