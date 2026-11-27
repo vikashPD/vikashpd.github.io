@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 in 10 bookings assigned to a technician goes unanswered · Wiom CSP install journey</title>
+<meta name="description" content="Problem statement: install bookings that get no answer from the CSP after a technician is assigned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--accent:#2563eb;--ref:#8a909c}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--accent:#6b9bff;--ref:#8a909c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:20px}
+nav.top a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:48px 40px 40px}
+/* Prose sits in a readable column; the next-steps table uses the full width. */
+article>*{max-width:760px;margin-left:auto;margin-right:auto}
+article>.wide{max-width:none}
+a{color:var(--accent)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+h1{margin-top:6px;margin-bottom:8px;font-size:clamp(24px,3.4vw,32px);line-height:1.25}
+.byline{margin-top:0;margin-bottom:20px;font-size:14px;color:var(--muted)}
+.lead{font-size:17px}
+h2{font-size:21px;line-height:1.3;margin-top:36px;margin-bottom:12px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin-top:28px;margin-bottom:10px}
+p{margin-top:0;margin-bottom:14px}
+ol,ul{margin-top:0;margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+li::marker{color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:4px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom-color:var(--ref)}
+table.data{min-width:520px}
+table.data tbody th{font-weight:500}
+table.data td,table.data thead th+th{text-align:right;white-space:nowrap}
+table.plan{min-width:760px}
+table.plan td:first-child,table.plan th:first-child{width:32px;color:var(--muted)}
+table.plan td:nth-child(2){width:44%}
+table.plan td:nth-child(4),table.plan td:nth-child(5){white-space:nowrap}
+footer{font-size:13px;color:var(--muted);margin-top:16px}
+footer p{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){main{padding:16px 10px 48px}article{padding:28px 16px 24px}h2{margin-top:28px;padding-top:22px}
+ table.data{min-width:0;font-size:13.5px}table.data th,table.data td{padding:8px 6px}table.data td,table.data thead th+th{white-space:normal}table.data tbody th{width:44%}
+ table.plan{min-width:0}table.plan,table.plan tbody{display:block}table.plan thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.plan tr{display:grid;grid-template-columns:24px 1fr;column-gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+ table.plan td{display:block;border:0;padding:2px 0;width:auto!important}
+ table.plan td:first-child{grid-row:1/span 4}table.plan td+td{grid-column:2}
+ table.plan td:nth-child(2){font-weight:600}table.plan td[data-label]::before{content:attr(data-label) ": ";color:var(--muted)}}
+</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Pages"><a href="problem.html" aria-current="page">Problem</a><a href="solution.html">Solution</a><a href="./">Daily tracker</a></nav>
+<article>
+<div class="eyebrow">Wiom · CSP install journey</div>
+<h1>1 in 10 bookings assigned to a technician goes unanswered</h1>
+<p class="byline">26 Nov 2026 · Design</p>
+<p class="lead">Every month, 7–11% of install tasks are removed by the system after a technician is assigned, because the CSP never answered: no install, no new time, no reason. The system removes them four days after the slot day.</p>
+<p>In October that was 1,070 bookings, and only 106 (9.9%) were ever installed. The other 964 cost <b>₹10.6 lakh in acquisition spend in one month</b>.</p>
+<p>November is following the same pattern. Of tasks created 6–18 Nov, 273 bookings were removed and only 20 (7.3%) were installed. 214 are already closed, costing <b>₹2.4 lakh so far</b>, and 39 are still open.</p>
+
+<h2>The problem in numbers</h2>
+<div class="tablewrap"><table class="data">
+<thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">October (1–31 Oct)</th><th scope="col">November (6–18 Nov)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tasks with a technician assigned</th><td>10,132</td><td>3,759</td></tr>
+<tr><th scope="row">Removed by system, late past the slot day</th><td>1,070 (10.6%)</td><td>273 (7.3%)</td></tr>
+<tr><th scope="row">CSPs involved</th><td>309</td><td>106</td></tr>
+<tr><th scope="row">Eventually installed ever</th><td>106 (9.9%)</td><td>20 (7.3%)</td></tr>
+<tr><th scope="row">Days late vs original slot (median)</th><td>5.5</td><td>5</td></tr>
+<tr><th scope="row">Never installed</th><td>964</td><td>253 (39 still open)</td></tr>
+<tr><th scope="row">Acquisition cost lost (₹1,100 each)</th><td>₹10.6 lakh</td><td>₹2.4 lakh so far</td></tr>
+</tbody>
+</table></div>
+<p>At October's rate this is about ₹1.3 crore a year in acquisition spend alone. The timeouts are spread across many CSPs: the top 10 account for less than a third, so this is not a handful of partners. Not one of these customers was installed by the day they originally picked.</p>
+
+<h2>Why it happens</h2>
+<ul>
+<li><b>Nothing is recorded after assignment.</b> Nobody marks arrival, a failure or a cancellation.</li>
+<li><b>Re-routing rarely saves the booking.</b> 386 of October's and 129 of November's never-installed bookings went back to the same CSP that let the first task lapse.</li>
+<li><b>Answering already happens.</b> In October, CSPs closed 1,841 tasks with a technician by reporting a reason, against 1,070 left silent until the system removed them.</li>
+</ul>
+<div class="tablewrap"><table class="data">
+<thead><tr><th scope="col">What happened to bookings never installed</th><th scope="col">October (964)</th><th scope="col">November (253)</th></tr></thead>
+<tbody>
+<tr><th scope="row">System tried to reassign, but no CSP was eligible</th><td>348 (36%)</td><td>87 (34%)</td></tr>
+<tr><th scope="row">Sent again, but no CSP accepted in time</th><td>304 (32%)</td><td>52 (21%)</td></tr>
+<tr><th scope="row">Sent again, then cancelled by the system</th><td>97 (10%)</td><td>32 (13%)</td></tr>
+<tr><th scope="row">Customer cancelled (app or support)</th><td>81 (8%)</td><td>15 (6%)</td></tr>
+<tr><th scope="row">Sent again, CSP reported failure</th><td>79 (8%)</td><td>17 (7%)</td></tr>
+<tr><th scope="row">Sent again, CSP declined</th><td>55 (6%)</td><td>11 (4%)</td></tr>
+<tr><th scope="row">Still open now</th><td>0 (0%)</td><td>39 (15%)</td></tr>
+</tbody>
+</table></div>
+<p>Of the bookings that were installed, 46 in October and 10 in November came from the same CSP on a new task, and 60 and 10 from a new CSP.</p>
+
+<h2>The problem to solve</h2>
+<p>CSPs accept install bookings and assign a technician/self, but for 21–35 bookings a day the CSP never answers: no install, no new time, no reason. The task stays open until the system times it out four days after the slot day. By then the customer is usually gone, and only 7–10% of these bookings are ever installed.</p>
+<p><b>What design will own: no booking goes unanswered.</b> Every booking past its slot day gets an answer from the CSP within a day, in one of three ways:</p>
+<ul>
+<li><b>Installed</b>, even if a day late.</li>
+<li><b>Rescheduled</b> to a new day, and the customer is told.</li>
+<li><b>Cancelled with a reason</b>, so the booking can go to another CSP while the customer still wants it.</li>
+</ul>
+<p>Design owns getting the answer; ops owns fixing the reasons behind it, such as device stock or technician capacity. We start with install tasks and can extend the same rule to service, NetBox pickup and recharge tickets.</p>
+
+<h3>Jobs to be done: the customer</h3>
+<p>The customer books, picks a slot day, and is told a technician is assigned. Then nothing happens. Their task stays open until at least four days past the day they picked. In October, 964 of 1,070 such customers never got internet, and the 106 who did waited a median of 5.5 days past their slot day.</p>
+<p><b>Functional:</b> When I've booked a Wiom connection and been told a technician is assigned, I want the technician to come on the day I picked, or to hear early and get a new time, so I can get internet working without chasing anyone.</p>
+<p><b>Emotional:</b> When I'm waiting for my install, I want to feel sure it is actually happening and that someone is looking after it, so I don't feel ignored or misled while days pass.</p>
+<p><b>Social:</b> When I've told my family the internet is coming on a set day, I want it to arrive as promised, so I don't look like I made a poor choice in front of them.</p>
+
+<h3>Jobs to be done: the CSP</h3>
+<p><b>Functional:</b> When I can't do an install on its slot day, I want to give a new day or a reason in a few taps, so the customer and Wiom know where it stands without a call.</p>
+<p><b>Emotional:</b> When I've missed a visit, I want to say so without feeling blamed, so staying silent isn't the easier choice.</p>
+
+<h3>How might we</h3>
+<p><b>How might we make sure every booking past its slot day gets an answer from the CSP within a day: installed, rescheduled, or cancelled with a reason?</b></p>
+
+<h3>What we need to find out</h3>
+<p>We don't yet know why CSPs leave these bookings unanswered. Before choosing any fix, we need answers to these questions:</p>
+<ul>
+<li>What happened on the slot day? Did the technician go, call the customer, or neither?</li>
+<li>Did the CSP and the technician know the task was due that day?</li>
+<li>If nobody went, what stopped them?</li>
+<li>Why was nothing recorded in the app afterwards?</li>
+<li>When a CSP hands a booking on, does another CSP install it? Of October's 964 removed bookings that were never installed, 36% found no eligible CSP and 32% found none that accepted in time.</li>
+</ul>
+<p>The next steps below are how we'll answer them.</p>
+
+<h2>How we will measure success</h2>
+<div class="tablewrap"><table class="data">
+<thead><tr><th scope="col">Metric</th><th scope="col">Baseline (October)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bookings removed by the system with no answer from the CSP</th><td>1,070 (10.6% of assigned tasks)</td></tr>
+<tr><th scope="row">Missed slot days answered within a day (installed, rescheduled, or closed with a reason)</th><td>Not tracked yet</td></tr>
+<tr><th scope="row">Tasks closed by the CSP with a reason</th><td>1,841 (18.2% of assigned tasks)</td></tr>
+<tr><th scope="row">Days from slot day to the timeout</th><td>4 days</td></tr>
+<tr><th scope="row">Share of these bookings that end in an install</th><td>9.9%</td></tr>
+<tr><th scope="row">Tasks with a technician that end in an install (must not drop)</th><td>6,394 (63.1%)</td></tr>
+<tr><th scope="row">Re-sent bookings that went back to the same CSP</th><td>386 of 964 never installed (40%)</td></tr>
+<tr><th scope="row">Acquisition cost lost to these timeouts</th><td>₹10.6 lakh a month</td></tr>
+</tbody>
+</table></div>
+<p><b>Target: no booking removed without an answer.</b> Cut bookings the system removes with no answer from 10.6% of tasks with a technician assigned to near zero. Every missed slot day gets an answer within a day. Installs must not drop below today's 63.1%: each booking installed instead of lost saves ₹1,100 in acquisition spend.</p>
+<p>These targets are provisional. We'll set exact numbers after the first test, once we see how many answers are installs, new days or handoffs.</p>
+
+<h2>Next steps: find out why</h2>
+<p>Owner for every step, and for measuring the 10.6%: Design. Dates work back from the 27 Nov evidence checkpoint and the 30 Nov close.</p>
+<div class="tablewrap wide"><table class="plan">
+<thead><tr><th scope="col">#</th><th scope="col">Step</th><th scope="col">Output</th><th scope="col">Owner</th><th scope="col">Due</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Check the install-day reminders in CleverTap. The backend sends about 450 a day to owners and 170 to technicians.</td><td data-label="Output">Whether reminders reach CSPs and technicians</td><td data-label="Owner">Design</td><td data-label="Due">26 Nov</td></tr>
+<tr><td>2</td><td>Talk to the timer owner, Saurabh: why 72 hours, what the CSP sees when a lead lapses, and whether an earlier alert or re-route is possible. Confirm how 72 hours maps to "four days after the slot day".</td><td data-label="Output">Timer rules, and whether an earlier alert or re-route is feasible</td><td data-label="Owner">Design</td><td data-label="Due">26 Nov</td></tr>
+<tr><td>3</td><td>Call 10 CSPs using the call sheet: each CSP's recent lapsed leads, what the data shows for each, and a question built from it. Cross-check answers against call records where we have them.</td><td data-label="Output">A reason for every lead, logged in the sheet</td><td data-label="Owner">Design</td><td data-label="Due">26 Nov</td></tr>
+<tr><td>4</td><td>Call technicians, not only owners, for leads given to a separate technician. Start with group D.</td><td data-label="Output">The technician's reason for each lead</td><td data-label="Owner">Design</td><td data-label="Due">27 Nov</td></tr>
+<tr><td>5</td><td>Data check on selective CSPs: compare the leads they dropped with the leads they installed on the same days, by area, distance, slot day and time of assignment.</td><td data-label="Output">Whether dropped leads share something</td><td data-label="Owner">Design</td><td data-label="Due">27 Nov</td></tr>
+<tr><td>6</td><td>Data check on stalled CSPs: device stock and technician activity on the days they installed nothing.</td><td data-label="Output">How many were out of devices or people</td><td data-label="Owner">Design</td><td data-label="Due">27 Nov</td></tr>
+<tr><td>7</td><td>Talk to Vaibhav's and Harry's teams.</td><td data-label="Output">Their view, and anything they have already learned</td><td data-label="Owner">Design</td><td data-label="Due">27 Nov</td></tr>
+<tr><td>8</td><td>Size the reasons from the calls, set the targets, and pick the fix to test.</td><td data-label="Output">The test to run, or a recommendation if nothing can ship this month</td><td data-label="Owner">Design</td><td data-label="Due">27 Nov</td></tr>
+<tr><td>9</td><td>Get support and ops complaints on these bookings. Blocked for now: the ticket tables can't link a ticket to a booking.</td><td data-label="Output">Complaints on these bookings, if a workaround is found</td><td data-label="Owner">Design</td><td data-label="Due">30 Nov</td></tr>
+</tbody>
+</table></div>
+<p>By 30 Nov: run the chosen test, or report that it can't ship this month with a recommendation for what comes next.</p>
+
+<h2>Data notes</h2>
+<ul>
+<li><b>Cohort:</b> install tasks created 6–18 Nov 2026 that got a technician (3,759). 273 of them timed out at that step. October covers tasks created 1–31 Oct (10,132).</li>
+<li><b>Observation window:</b> outcomes for both cohorts are tracked from task creation until 23 Nov 2026. October's are final; November's are still changing.</li>
+<li><b>Sources:</b> the <a href="https://vikaswiom.github.io/wiom-b2i-journey-dashboard/#after-assign" rel="noopener">CSP Booking-to-Install Journey dashboard</a> (data as of 23 Nov 2026, 07:25 IST), and follow-up analyses of the timed-out bookings for October and November.</li>
+<li><b>Costs:</b> ₹1,100 acquisition cost per booking. October's figures are final. November's will change, because 39 bookings are still open. The yearly figure assumes October's rate holds. Lost subscription revenue is not included.</li>
+</ul>
+</article>
+<footer>
+<p>Copy of the problem statement doc as of 27 Nov 2026.</p>
+</footer>
+</main>
+</body>
+</html>

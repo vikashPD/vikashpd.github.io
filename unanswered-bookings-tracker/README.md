@@ -4,14 +4,16 @@ A daily tracker of Wiom install bookings that go unanswered after a technician i
 
 Live pages:
 
-- Daily tracker: https://vikashpd.github.io/unanswered-bookings-tracker/
+- Problem statement: https://vikashpd.github.io/unanswered-bookings-tracker/problem.html
 - Solution (diagnosis and next steps): https://vikashpd.github.io/unanswered-bookings-tracker/solution.html
+- Daily tracker: https://vikashpd.github.io/unanswered-bookings-tracker/
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
 | `index.html` | The daily tracker page. It reads the two data files below. |
+| `problem.html` | A copy of the problem statement doc. Its text is static and is updated by hand when the doc changes. |
 | `solution.html` | A copy of the solution doc. Its text is static and is updated by hand when the doc changes; its chart reads the same data files as the tracker. |
 | `tracker-chart.js` | The chart and summary numbers, shared by both pages. |
 | `img/silent-days.png` | The timeline in the solution page: what a CSP hears about a booking on and after the slot day. |
