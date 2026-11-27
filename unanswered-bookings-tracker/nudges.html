@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed-slot nudges: push logic, timing and copy · Wiom CSP install journey</title>
+<meta name="description" content="The missed-slot nudges for install bookings: the rules, daily timing, every message with its trigger, and the Hindi copy word for word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--ink:#16181d;--muted:#555b66;--line:#e3e5ea;--accent:#2563eb;--ref:#8a909c;--warn:#d97706;--tint:#eef0f4;--chip:#eef0f4}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#eef0f4;--muted:#a3a9b5;--line:#2c2f38;--accent:#6b9bff;--ref:#8a909c;--warn:#fbbf24;--tint:#262932;--chip:#262932}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:20px}
+nav.top a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:48px 40px 40px}
+/* Prose sits in a readable column; tables with four or more columns use the full width. */
+article>*{max-width:760px;margin-left:auto;margin-right:auto}
+article>.wide{max-width:none}
+a{color:var(--accent)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+h1{margin-top:6px;margin-bottom:8px;font-size:clamp(24px,3.4vw,32px);line-height:1.25}
+.byline{margin-top:0;margin-bottom:16px;font-size:14px;color:var(--muted)}
+nav.sub{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;margin-bottom:8px}
+nav.sub a{padding:4px 12px;border-radius:8px;background:var(--chip);color:var(--ink);text-decoration:none}
+nav.sub a:hover{text-decoration:underline}
+h2{font-size:21px;line-height:1.3;margin-top:36px;margin-bottom:12px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin-top:28px;margin-bottom:10px}
+.part-eyebrow{margin-top:56px;padding-top:28px;border-top:4px solid var(--line)}
+h2.part{font-size:clamp(22px,3vw,28px);margin-top:4px;padding-top:0;border-top:0}
+p{margin-top:0;margin-bottom:14px}
+ol,ul{margin-top:0;margin-bottom:16px;padding-left:24px}
+li{margin-bottom:8px}
+li::marker{color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);padding:1px 5px;border-radius:5px}
+.tablewrap{overflow-x:auto;margin-top:4px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom-color:var(--ref)}
+table.txt td:first-child{font-weight:500}
+table.cols4{min-width:720px}
+table.cols5{min-width:820px}
+table.cols6{min-width:860px}
+.figure{margin-top:8px;margin-bottom:14px}
+.svgwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;padding:6px 4px}
+.svgwrap svg{display:block;width:100%;min-width:640px;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+footer{font-size:13px;color:var(--muted);margin-top:16px}
+footer p{margin:4px 0}
+@media (max-width:640px){main{padding:16px 10px 48px}article{padding:28px 16px 24px}h2{margin-top:28px;padding-top:22px}
+ table{font-size:13.5px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Pages"><a href="problem.html">Problem</a><a href="solution.html">Solution</a><a href="nudges.html" aria-current="page">Nudges</a><a href="./">Daily tracker</a></nav>
+<article>
+<div class="eyebrow">Wiom · CSP install journey</div>
+<h1 id="spec">Missed-slot nudges: push logic, timing and copy</h1>
+<p class="byline">27 Nov 2026 · Design</p>
+<nav class="sub" aria-label="Parts of this doc"><a href="#spec">Push logic, timing and copy</a><a href="#copy-v1">Copy v1: every message, word for word</a></nav>
+<h2 id="the-rules">The rules</h2>
+<p>Missed bookings show in the app from 9 AM and get their own push at 11 AM, only for CSPs who haven't acted by then.</p>
+<ol>
+<li><b>Missed</b> means from the morning after the slot day until the system removes the booking at the end of the 3rd day after it: day +1 to day +3.</li>
+<li><b>9 AM, every day:</b> each missed booking gets an update line in its ticket, and its card goes back to the top of Home, along with today's install push. No missed-slot push at 9 AM.</li>
+<li><b>Per booking:</b> a push at 11 AM on day +1, day +2 and the last day, until the CSP opens or answers it. Day +2 triggers a push too, by choice: UAF allows only one repeat.</li>
+<li><b>Per CSP:</b> at most one missed-slot push a day, at 11 AM, however many bookings are missed. A booking the CSP has opened or answered drops out. The push opens the most urgent booking that triggered it. Today's 9 AM install push stays as it is.</li>
+<li><b>Pop-up:</b> a CleverTap pop-up in each missed booking's ticket when the CSP opens it, once a day per booking; later the app's own sheet replaces it.</li>
+<li><b>Any answer takes the booking out:</b> install started, cancelled with a reason, or removed. "आज इंस्टॉल करेंगे" takes it out for that day only.</li>
+</ol>
+<p>If the removal moves to 4 days after the slot day (an open question on the design canvas), the last day becomes day +4, and day +3 stays quiet.</p>
+<h2 id="daily-timing">Daily timing</h2>
+<p>The CSP's day, from 9 AM:</p>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">Time</th><th scope="col">What the CSP gets</th></tr></thead>
+<tbody>
+<tr><td>9 AM</td><td>Today's install push, as now. For each missed booking, an update in its ticket and its card back on top of Home.</td></tr>
+<tr><td>Opening a missed booking's ticket</td><td>The pop-up for that booking, once a day</td></tr>
+<tr><td>11 AM</td><td>The missed-slot push, if a booking triggers it</td></tr>
+<tr><td>3 PM</td><td>Today's re-nudge, as now; nothing for missed bookings</td></tr>
+<tr><td>Night of day +3</td><td>The booking is removed</td></tr>
+</tbody></table></div>
+<p>Why 11 AM: the 9 AM push is about today's installs, so the missed-slot push gets its own slot and one clear ask. 11 AM is also when UAF's quiet hours end.</p>
+<h2 id="all-messages-trigger-time-and-priority">All messages: trigger, time and priority</h2>
+<p>Every message a CSP can get for a missed booking, in one table. Update lines are shown in full; pushes and the pop-up by their title, with example numbers. Full copy is in the sections below. Priority: <b>1</b> = a booking goes tonight, <b>2</b> = its first or second missed day, <b>3</b> = in the app only.</p>
+<p>Exact words for every message, ready to review: <a href="#copy-v1">Copy v1</a></p>
+<div class="tablewrap wide"><table class="txt cols6">
+<thead><tr><th scope="col">Message</th><th scope="col">Where</th><th scope="col">Triggers when</th><th scope="col">Time</th><th scope="col">Says (example)</th><th scope="col">Priority</th></tr></thead>
+<tbody>
+<tr><td>Update · day +1</td><td>Ticket's Updates, card on top of Home</td><td>The slot day was yesterday</td><td>9 AM</td><td>यह  इंस्टॉल कल से नहीं हुआ, आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>2</td></tr>
+<tr><td>Update · day +2</td><td>Ticket's Updates, card on top of Home</td><td>Second day after the slot day</td><td>9 AM</td><td>यह काम 2 दिन से पेंडिंग है। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>2</td></tr>
+<tr><td>Update · last day</td><td>Ticket's Updates, card on top of Home</td><td>Day +3: the booking goes tonight</td><td>9 AM</td><td>आखिरी दिन: यह काम आज रात हट जाएगा। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>1</td></tr>
+<tr><td>Update · not kept (optional)</td><td>Ticket's Updates, card on top of Home</td><td>The morning after "आज इंस्टॉल करेंगे", if the install didn't start</td><td>9 AM</td><td>कल आपने बताया था कि इंस्टॉल होगा, पर नहीं हुआ। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>3</td></tr>
+<tr><td>Update · confirmed</td><td>Ticket's Updates</td><td>The CSP confirms "आज इंस्टॉल करेंगे"</td><td>At once</td><td>आपने बताया कि आज इंस्टॉल करेंगे। आज पूरा करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>An answer</td></tr>
+<tr><td>Pop-up</td><td>Ticket</td><td>The CSP opens a missed booking's ticket</td><td>Once a day per booking</td><td>यह टिकट 1 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</td><td>As its booking</td></tr>
+<tr><td>Confirm sheet</td><td>Ticket</td><td>A tap on "आज इंस्टॉल करेंगे" in the bottom bar, the pop-up</td><td>On tap</td><td>आज इंस्टॉल करेंगे?</td><td>An answer</td></tr>
+<tr><td>PN · P1</td><td>Phone, opens the booking</td><td>One booking pending, on day +1 or +2, not opened or answered since its day +1</td><td>11 AM</td><td>यह टिकट 1 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</td><td>2</td></tr>
+<tr><td>PN · P2</td><td>Phone, opens the booking</td><td>One booking pending, on its last day, not opened or answered since its day +1</td><td>11 AM</td><td>यह टिकट 3 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</td><td>1</td></tr>
+<tr><td>PN · P3</td><td>Phone, opens the most urgent booking that triggered it</td><td>Two or more pending, none goes tonight, and one triggers</td><td>11 AM</td><td>2 टिकट पेंडिंग हैं, अभी बताएं लगा पाएंगे या नहीं</td><td>2</td></tr>
+<tr><td>PN · P4</td><td>Phone, opens the most urgent booking that triggered it</td><td>Two or more pending, one or more goes tonight, and one triggers</td><td>11 AM</td><td>3 टिकट पेंडिंग हैं, अभी बताएं लगा पाएंगे या नहीं</td><td>1</td></tr>
+<tr><td>Today's install push (existing)</td><td>Phone</td><td>A booking is due today</td><td>9 AM</td><td>As now</td><td>Unchanged</td></tr>
+<tr><td>Re-nudge (existing)</td><td>Phone</td><td>A booking due today hasn't started</td><td>3 PM</td><td>As now</td><td>Unchanged</td></tr>
+</tbody></table></div>
+<p>Pending means missed and not confirmed for today. A booking triggers the 11 AM push on each missed day, until the CSP opens or answers it.</p>
+<p><b>Priority when several apply</b></p>
+<ol>
+<li><b>The most urgent booking comes first:</b> the one removed soonest; on a tie, the older slot day. Its card is on top of Home.</li>
+<li><b>One missed-slot push a day per CSP,</b> at 11 AM, only if a booking triggers it. It opens the most urgent booking that triggered it. A booking the CSP has already opened or answered can't trigger it.</li>
+<li><b>A booking going tonight sets the template:</b> P2 or P4. Otherwise P1 or P3.</li>
+<li><b>Every missed booking gets its update line each morning.</b> On day +3 the last-day line always shows.</li>
+<li><b>One pop-up a day</b><b> per booking</b><b>,</b> in its ticket, the first time the CSP opens it that day.</li>
+<li><b>An answer stops everything for that booking:</b> install started, cancelled or removed. "आज इंस्टॉल करेंगे" stops it for that day and leaves it out of the counts.</li>
+<li><b>Today's installs keep 9 AM and 3 PM.</b> Missed bookings never join those pushes.</li>
+</ol>
+<p>To check in CleverTap: UAF's event spec also lists an 11 AM slot-day push for today's installs (<code>install_slot_selected</code>). If it is live, the CSP gets two pushes at 11 AM. The 9 AM push already covers today's installs, so check that one is off, or move it.</p>
+<h2 id="each-booking-every-morning">Each booking, every morning</h2>
+<p>A missed booking triggers the 11 AM push on each missed day, until the CSP opens or answers it.</p>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">Booking is on</th><th scope="col">Status</th><th scope="col">Triggers a push</th></tr></thead>
+<tbody>
+<tr><td>Day +1, not opened or answered since 9 AM</td><td>First</td><td>Yes</td></tr>
+<tr><td>Day +2, not opened or answered since day +1</td><td>Second</td><td>Yes</td></tr>
+<tr><td>Day +3, not opened or answered since day +1</td><td>Last-day warning</td><td>Yes</td></tr>
+<tr><td>Day +2 or +3, opened or answered since day +1</td><td>Quiet</td><td>No: update line and card only</td></tr>
+<tr><td>Any day, "आज इंस्टॉल करेंगे" given today</td><td>Confirmed today</td><td>No, and left out of that day's counts</td></tr>
+<tr><td>Install started, cancelled or removed</td><td>Out</td><td>No</td></tr>
+</tbody></table></div>
+<p>"Opened" means the CSP opened that booking's ticket from 9 AM on its day +1. Opening the app alone doesn't count.</p>
+<h2 id="several-missed-bookings-one-push-per-csp">Several missed bookings: one push per CSP</h2>
+<p>However many bookings are missed, the CSP gets one push at 11 AM, and none if no booking triggers it (above). The template depends on how many are missed and whether any goes tonight:</p>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">Missed bookings</th><th scope="col">Any removed tonight?</th><th scope="col">Template</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>No</td><td>P1</td></tr>
+<tr><td>1</td><td>Yes</td><td>P2</td></tr>
+<tr><td>2 or more</td><td>No</td><td>P3</td></tr>
+<tr><td>2 or more</td><td>Yes</td><td>P4</td></tr>
+</tbody></table></div>
+<ul>
+<li>The push opens the most urgent booking that triggered it. No booking is opened by more than its own three pushes.</li>
+<li>Each missed booking shows its own pop-up, in its ticket.</li>
+</ul>
+<h2 id="worked-example">Worked example</h2>
+<figure class="figure"><div class="svgwrap"><svg viewBox="0 0 760 390" role="img" aria-label="The CSP gets one push a morning, however many bookings are missed" font-size="13"><text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--ink)">The CSP gets one push a morning, however many bookings are missed</text><text x="24" y="50" font-size="11.5" style="fill:var(--muted)">One CSP, three bookings on different slot days, nobody answers or opens a ticket</text><text x="24" y="78" font-size="11.5" style="fill:var(--muted)">Morning</text><text x="250" y="78" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">25 Nov</text><text x="358" y="78" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">26 Nov</text><text x="466" y="78" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">27 Nov</text><text x="574" y="78" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">28 Nov</text><text x="682" y="78" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">29 Nov</text><line x1="24" x2="736" y1="88" y2="88" style="stroke:var(--line)"/><text x="24" y="114" font-weight="600" style="fill:var(--ink)">11 AM push</text><text x="24" y="130" font-size="11.5" style="fill:var(--muted)">one per CSP</text><rect x="204" y="94" width="92" height="44" rx="8" style="fill:none;stroke:var(--ref);stroke-width:1.25"/><text x="250" y="114" text-anchor="middle" font-weight="600" style="fill:var(--ink)">P1</text><text x="250" y="130" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">opens A</text><rect x="312" y="94" width="92" height="44" rx="8" style="fill:none;stroke:var(--ref);stroke-width:1.25"/><text x="358" y="114" text-anchor="middle" font-weight="600" style="fill:var(--ink)">P3</text><text x="358" y="130" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">opens A</text><rect x="420" y="94" width="92" height="44" rx="8" style="fill:none;stroke:var(--ref);stroke-width:1.25"/><text x="466" y="114" text-anchor="middle" font-weight="600" style="fill:var(--ink)">P4</text><text x="466" y="130" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">opens A</text><rect x="528" y="94" width="92" height="44" rx="8" style="fill:none;stroke:var(--ref);stroke-width:1.25"/><text x="574" y="114" text-anchor="middle" font-weight="600" style="fill:var(--ink)">P4</text><text x="574" y="130" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">opens B</text><rect x="636" y="94" width="92" height="44" rx="8" style="fill:none;stroke:var(--ref);stroke-width:1.25"/><text x="682" y="114" text-anchor="middle" font-weight="600" style="fill:var(--ink)">P2</text><text x="682" y="130" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">opens C</text><line x1="24" x2="736" y1="152" y2="152" style="stroke:var(--line)"/><text x="24" y="188" font-weight="600" style="fill:var(--ink)">A · slot day 24 Nov</text><rect x="204" y="169" width="92" height="30" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:2"/><text x="250" y="188" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+1 · push</text><rect x="312" y="169" width="92" height="30" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:2"/><text x="358" y="188" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+2 · push</text><rect x="420" y="169" width="92" height="30" rx="8" style="fill:var(--warn);fill-opacity:0.14;stroke:var(--warn);stroke-width:2"/><text x="466" y="188" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+3 · push</text><rect x="528" y="169" width="92" height="30" rx="8" style="fill:none;fill-opacity:1;stroke:var(--line);stroke-width:1" stroke-dasharray="4 3"/><text x="574" y="188" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">removed</text><text x="24" y="238" font-weight="600" style="fill:var(--ink)">B · slot day 25 Nov</text><rect x="204" y="219" width="92" height="30" rx="8" style="fill:var(--tint);fill-opacity:1;stroke:var(--line);stroke-width:1"/><text x="250" y="238" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">slot day</text><rect x="312" y="219" width="92" height="30" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:2"/><text x="358" y="238" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+1 · push</text><rect x="420" y="219" width="92" height="30" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:2"/><text x="466" y="238" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+2 · push</text><rect x="528" y="219" width="92" height="30" rx="8" style="fill:var(--warn);fill-opacity:0.14;stroke:var(--warn);stroke-width:2"/><text x="574" y="238" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+3 · push</text><rect x="636" y="219" width="92" height="30" rx="8" style="fill:none;fill-opacity:1;stroke:var(--line);stroke-width:1" stroke-dasharray="4 3"/><text x="682" y="238" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">removed</text><text x="24" y="288" font-weight="600" style="fill:var(--ink)">C · slot day 26 Nov</text><rect x="312" y="269" width="92" height="30" rx="8" style="fill:var(--tint);fill-opacity:1;stroke:var(--line);stroke-width:1"/><text x="358" y="288" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">slot day</text><rect x="420" y="269" width="92" height="30" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:2"/><text x="466" y="288" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+1 · push</text><rect x="528" y="269" width="92" height="30" rx="8" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--accent);stroke-width:2"/><text x="574" y="288" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+2 · push</text><rect x="636" y="269" width="92" height="30" rx="8" style="fill:var(--warn);fill-opacity:0.14;stroke:var(--warn);stroke-width:2"/><text x="682" y="288" text-anchor="middle" font-size="11.5" style="fill:var(--ink)">+3 · push</text><text x="24" y="332" font-size="11.5" style="fill:var(--muted)">+1, +2, +3 · push: days a booking can trigger the 11 AM push, until the CSP opens or answers it.</text><text x="24" y="350" font-size="11.5" style="fill:var(--muted)">slot day: due that day, so it is in the existing 9 AM push.</text><text x="24" y="368" font-size="11.5" style="fill:var(--muted)">P1 to P4: the template, and the booking the tap opens.</text></svg></div><figcaption>One CSP, three bookings, five mornings</figcaption></figure>
+<p>Each booking triggers at most three pushes, and the CSP gets one missed-slot push a day. On 25 and 26 Nov the CSP also gets the existing 9 AM push, for the install due that day. Had the CSP opened A's ticket on 26 Nov, A would go quiet on 27 Nov, but the 11 AM push would still go out because C is on day +1.</p>
+<p>The same example on every channel, when nobody answers or opens a ticket:</p>
+<div class="tablewrap wide"><table class="txt cols6">
+<thead><tr><th scope="col">Day</th><th scope="col">Missed</th><th scope="col">9 AM: update lines and Home</th><th scope="col">Opening a ticket: pop-up</th><th scope="col">11 AM: push</th><th scope="col">That night</th></tr></thead>
+<tbody>
+<tr><td>25 Nov</td><td>A (+1)</td><td>A: day +1 line · A's card on top, above today's B · today's install push for B</td><td>In A's ticket</td><td>P1, opens A</td><td>—</td></tr>
+<tr><td>26 Nov</td><td>A (+2), B (+1)</td><td>A: day +2 line · B: day +1 line · cards A, B on top, above today's C · today's install push for C</td><td>In A's and B's tickets</td><td>P3, opens A</td><td>—</td></tr>
+<tr><td>27 Nov</td><td>A (+3), B (+2), C (+1)</td><td>A: last-day line · B: day +2 line · C: day +1 line · cards A, B, C</td><td>In A's, B's and C's tickets</td><td>P4, opens A</td><td>A removed</td></tr>
+<tr><td>28 Nov</td><td>B (+3), C (+2)</td><td>B: last-day line · C: day +2 line · cards B, C</td><td>In B's and C's tickets</td><td>P4, opens B</td><td>B removed</td></tr>
+<tr><td>29 Nov</td><td>C (+3)</td><td>C: last-day line</td><td>In C's ticket</td><td>P2, opens C</td><td>C removed</td></tr>
+</tbody></table></div>
+<p>Each pop-up shows in its own booking's ticket, once a day, when the CSP opens it.</p>
+<h2 id="push-copy">Push copy</h2>
+<p>Four templates, all sent at 11 AM. Every title follows one pattern: how long the ticket has been pending, then "अभी बताएं लगा पाएंगे या नहीं". {N} is the number of missed tickets and {L} the number removed tonight. Exact words, in the app's spelling: <a href="#copy-v1">Copy v1</a>.</p>
+<p><b>P1 · one booking, </b><b>day +1 or +2</b></p>
+<ul>
+<li>Title: यह टिकट 1 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं (day +2: 2 दिन से)</li>
+<li>Body, day +1: ग्राहक इंतज़ार में हैं। जवाब नहीं दिया तो सेवा स्थिति खराब होगी।</li>
+<li>Body, day +2: ग्राहक इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो कल रात यह टिकट हटा दिया जाएगा।</li>
+<li>Meaning: This ticket has been pending for 1 day (day +2: 2 days); tell us now if you can install or not. The customer is waiting. With no answer, your service status drops (day +2: if it isn't installed, the ticket is removed tomorrow night).</li>
+</ul>
+<p><b>P2 · one booking, last day</b></p>
+<ul>
+<li>Title: यह टिकट 3 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</li>
+<li>Body: आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा।</li>
+<li>Meaning: This ticket has been pending for 3 days; tell us now if you can install or not. Today is the last day: if it isn't installed, the ticket is removed tonight.</li>
+</ul>
+<p><b>P3 · several bookings, none on the last day</b></p>
+<ul>
+<li>Title: {N} टिकट पेंडिंग हैं, अभी बताएं लगा पाएंगे या नहीं</li>
+<li>Body: ग्राहक इंतज़ार में हैं। हर टिकट पर जवाब दें, नहीं तो सेवा स्थिति खराब होगी।</li>
+<li>Meaning: {N} tickets pending; tell us now if you can install or not. Customers are waiting. Answer on each ticket, or your service status drops.</li>
+</ul>
+<p><b>P4 · several bookings, some removed tonight</b></p>
+<ul>
+<li>Title: {N} टिकट पेंडिंग हैं, अभी बताएं लगा पाएंगे या नहीं</li>
+<li>Body: आज आखिरी दिन: {L} टिकट आज रात हटा दिया जाएगा (with L of 2 or more: हटा दिए जाएंगे)। हर टिकट पर जवाब दें।</li>
+<li>Meaning: {N} tickets pending; tell us now if you can install or not. Last day: {L} ticket(s) removed tonight. Answer on each ticket.</li>
+</ul>
+<p><b>Technician</b><b>:</b> no push. The missed-slot push goes to owners only (ruled 27 Nov).</p>
+<h2 id="update-lines-inside-the-ticket">Update lines inside the ticket</h2>
+<p>Every morning at 9 AM, each missed booking gets one update in its ticket. The ticket shows an update as a single line with its time, so each message below is one line, written for a CSP already looking at that booking.</p>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">When</th><th scope="col">Update line</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td>Day +1</td><td>यह काम कल से पेंडिंग है। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>This job has been pending since yesterday. Install today or cancel, or your service status drops.</td></tr>
+<tr><td>Day +2</td><td>यह काम 2 दिन से पेंडिंग है। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>This job has been pending for 2 days. Install today or cancel, or your service status drops.</td></tr>
+<tr><td>Day +3</td><td>आखिरी दिन: यह काम आज रात हट जाएगा। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>Last day: this job is removed tonight. Install today or cancel, or your service status drops.</td></tr>
+<tr><td>Right after "आज इंस्टॉल करेंगे"</td><td>आपने बताया कि आज इंस्टॉल करेंगे। आज पूरा करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>You said you'll install today. Finish it today, or your service status drops.</td></tr>
+<tr><td>Next morning, if that install didn't start (optional)</td><td>कल आपने बताया था कि इंस्टॉल होगा, पर नहीं हुआ। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>You said yesterday it would be installed, but it wasn't. Install today or cancel, or your service status drops.</td></tr>
+</tbody></table></div>
+<p>On day +3 the last-day line always shows.</p>
+<h2 id="pop-up-in-the-ticket">Pop-up in the ticket</h2>
+<p>When the CSP opens a missed booking's ticket, the pop-up explains what's at stake and lets them answer in one tap. It never shows on Home.</p>
+<p><b>Phase 1:</b> a CleverTap pop-up that your team sets up. It needs a small app change in <a href="https://linear.app/wiom-reset/issue/GROW-298/app-install-today-confirmation-and-deep-links-to-it-and-to-the-cancel" rel="noopener">GROW-298</a>: pop-ups allowed in the ticket, and one event when a missed ticket opens. <b>Later:</b> the app's own answer sheet replaces this pop-up and the confirm sheet (<a href="https://claude.ai/artifact/VrUU78h2JYhhqx7CGNNtQy" rel="noopener">design canvas</a>, boards 6a–6d).</p>
+<ul>
+<li><b>When:</b> the CSP opens a missed booking's ticket. At most once a day per booking; it closes with one tap.</li>
+<li><b>Which booking:</b> the one whose ticket is open. Each button opens its sheet on that ticket.</li>
+</ul>
+<p><b>Copy</b></p>
+<ul>
+<li>Title: यह टिकट {N} दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं ({N} = days pending, 1 to 3)</li>
+<li>Body: ग्राहक अब भी इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो {removal_date} की रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</li>
+<li>Body, last day: आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</li>
+<li>Cancel note: वजह बताकर कैंसिल करने पर स्कोर पर असर नहीं, सिवाय ‘टेक्नीशियन नहीं है’।</li>
+</ul>
+<p><b>Money line</b>, kept (the install's payout, the same amount the ticket's earning line shows; when the server sends none, there is no line): इस कनेक्शन पर ₹{payout} कमाएँ</p>
+<p><b>Buttons</b></p>
+<ul>
+<li>Primary: आज इंस्टॉल करेंगे → the confirm sheet (GROW-298)</li>
+<li>Secondary: कनेक्शन नहीं लगा सकता → the cancel flow (GROW-298)</li>
+</ul>
+<h2 id="edge-cases">Edge cases</h2>
+<ul>
+<li><b>Answered or opened between 9 and 11 AM:</b> no push for it that day or after.</li>
+<li><b>"आज इंस्टॉल करेंगे", then no install:</b> back the next morning with the "not kept" line. It gets no more pushes, because it was opened, but the update line, card and pop-up still warn on day +3.</li>
+<li><b>Ticket opened, no answer:</b> no more pushes for it; the update line, card and pop-up still run.</li>
+<li><b>Booking due today:</b> stays in today's 9 AM push and 3 PM re-nudge, never in the 11 AM push.</li>
+<li><b>Technicians</b><b>:</b> no missed-slot push; only the owner gets it.</li>
+<li><b>After removal:</b> no push.</li>
+<li><b>Push not delivered by 9 PM:</b> dropped, not sent the next morning.</li>
+</ul>
+<h2 id="build">Build</h2>
+<p>Implementation details are in the tickets: <a href="https://linear.app/wiom-reset/issue/GROW-296/ct-events-nudge-csps-on-slot-missed-installations-technician-assigned" rel="noopener">GROW-296</a> for the backend and CleverTap set-up, <a href="https://linear.app/wiom-reset/issue/GROW-298/app-install-today-confirmation-and-deep-links-to-it-and-to-the-cancel" rel="noopener">GROW-298</a> for the app.</p>
+<p><b>Phase 1</b> builds the CleverTap pop-up inside the ticket and the two answers its buttons open (GROW-298). <b>Later</b>, in a ticket of its own: the app's own answer sheet from the <a href="https://claude.ai/artifact/VrUU78h2JYhhqx7CGNNtQy" rel="noopener">design canvas</a>, boards 6a–6d.</p>
+
+<div class="eyebrow part-eyebrow">Tab 2</div>
+<h2 id="copy-v1" class="part">Copy v1: every missed-slot message, word for word</h2>
+<p>First draft of the exact words for every missed-slot message, written the way the app already talks. Edit anything in place; v2 comes from your changes.</p>
+
+<h3>How it's written</h3>
+<ul>
+<li><b>The app's own words for the same thing.</b> The ticket's countdown already says "टिकट हटा दिया जाएगा" and "आज आखिरी दिन", the menu says "कनेक्शन नहीं लगा सकता", and confirm sheets ask a question and answer "हाँ, …" or "वापस जाएँ". This copy reuses them.</li>
+<li><b>Push titles use your wording:</b> how long the ticket has been pending, then the ask, "अभी बताएँ लगा पाएँगे या नहीं". The body says what happens next, within 75 characters.</li>
+<li><b>Spelling as in the booking flow:</b> लगाएँ, बताएँ, पाएँगे, जाएँगे, इंस्टॉलेशन, खराब. No "नो-शो": the app never uses it.</li>
+<li><b>Pushes say "सेवा स्थिति", not "आपकी सेवा स्थिति",</b> because the same push can reach the owner and the team. Verbs follow the count: 1 टिकट हटा दिया जाएगा, 2 टिकट हटा दिए जाएँगे.</li>
+</ul>
+
+<h3>Push notifications, 11 AM</h3>
+<p>One push per CSP a day. Every push opens the ticket; P3 and P4 open the most urgent one. In P1 and P2 the title counts the days pending (1, 2 or 3); {N} = missed tickets still pending, {L} = those going tonight.</p>
+<div class="tablewrap wide"><table class="txt cols5">
+<thead><tr><th scope="col">Push</th><th scope="col">When</th><th scope="col">Title</th><th scope="col">Body</th><th scope="col">English</th></tr></thead>
+<tbody>
+<tr><td>P1 · day +1</td><td>One ticket, first missed day</td><td>यह टिकट 1 दिन से पेंडिंग है, अभी बताएँ लगा पाएँगे या नहीं</td><td>ग्राहक इंतज़ार में हैं। जवाब नहीं दिया तो सेवा स्थिति खराब होगी।</td><td>This ticket has been pending for 1 day; tell us now if you can install or not · The customer is waiting. With no answer, service status will drop.</td></tr>
+<tr><td>P1 · day +2</td><td>One ticket, second missed day</td><td>यह टिकट 2 दिन से पेंडिंग है, अभी बताएँ लगा पाएँगे या नहीं</td><td>ग्राहक इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो कल रात यह टिकट हटा दिया जाएगा।</td><td>This ticket has been pending for 2 days; tell us now if you can install or not · The customer is waiting. If it isn't installed, this ticket is removed tomorrow night.</td></tr>
+<tr><td>P2</td><td>One ticket, last day</td><td>यह टिकट 3 दिन से पेंडिंग है, अभी बताएँ लगा पाएँगे या नहीं</td><td>आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा।</td><td>This ticket has been pending for 3 days; tell us now if you can install or not · Today is the last day. If it isn't installed, this ticket is removed tonight.</td></tr>
+<tr><td>P3</td><td>{N} tickets, none going tonight</td><td>{N} टिकट पेंडिंग हैं, अभी बताएँ लगा पाएँगे या नहीं</td><td>ग्राहक इंतज़ार में हैं। हर टिकट पर जवाब दें, नहीं तो सेवा स्थिति खराब होगी।</td><td>{N} tickets pending; tell us now if you can install or not · Customers are waiting. Answer on each ticket, or service status will drop.</td></tr>
+<tr><td>P4</td><td>{N} tickets, {L} going tonight</td><td>{N} टिकट पेंडिंग हैं, अभी बताएँ लगा पाएँगे या नहीं</td><td>आज आखिरी दिन: {L} टिकट आज रात हटा दिया जाएगा (2 or more: हटा दिए जाएँगे)। हर टिकट पर जवाब दें।</td><td>{N} tickets pending; tell us now if you can install or not · Last day: {L} ticket(s) removed tonight. Answer on each ticket.</td></tr>
+</tbody>
+</table></div>
+<p>Owners only: technicians get no missed-slot push (ruled 27 Nov).</p>
+
+<h3>Update lines in the ticket, 9 AM</h3>
+<p>One line a morning at the top of the ticket's Updates, with its time, for a CSP already looking at the booking. Removal uses the countdown's own words, "टिकट हटा दिया जाएगा".</p>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">When</th><th scope="col">Update line</th><th scope="col">English</th></tr></thead>
+<tbody>
+<tr><td>Day +1</td><td>यह काम कल से पेंडिंग है। आज लगाएँ या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>This job has been pending since yesterday. Install today or cancel, or service status will drop.</td></tr>
+<tr><td>Day +2</td><td>यह काम 2 दिन से पेंडिंग है। आज लगाएँ या कैंसिल करें, नहीं तो कल रात यह टिकट हटा दिया जाएगा।</td><td>This job has been pending for 2 days. Install today or cancel, or this ticket is removed tomorrow night.</td></tr>
+<tr><td>Day +3</td><td>आज आखिरी दिन है। आज लगाएँ या कैंसिल करें, नहीं तो आज रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>Today is the last day. Install today or cancel, or this ticket is removed tonight and service status drops.</td></tr>
+<tr><td>Right after "आज इंस्टॉल करेंगे"</td><td>जवाब दर्ज हुआ: आज इंस्टॉल करेंगे। आज ही काम पूरा करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>Answer recorded: install today. Finish the job today, or service status will drop.</td></tr>
+<tr><td>Next morning, if not installed (optional)</td><td>कल बताया था कि इंस्टॉल करेंगे, पर नहीं हुआ। आज लगाएँ या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>Yesterday the answer was install, but it didn't happen. Install today or cancel, or service status will drop.</td></tr>
+</tbody>
+</table></div>
+<p>On day +3 the last-day line shows, even after an unkept answer. The lines avoid "आपने" because anyone in the team may have answered.</p>
+
+<h3>Pop-up in the ticket</h3>
+<p><b>Phase 1: a CleverTap pop-up inside the ticket</b>, at most once a day per booking when the CSP opens it. It needs the small app change in <a href="https://linear.app/wiom-reset/issue/GROW-298/app-install-today-confirmation-and-deep-links-to-it-and-to-the-cancel" rel="noopener">GROW-298</a>; {N} and {removal_date} come from the app's event (<code>days_pending</code>, <code>removal_date_label</code>). Later, the app's own answer sheet replaces this pop-up and the confirm sheet. Parts, top to bottom:</p>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">Part</th><th scope="col">Hindi</th><th scope="col">English</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>यह टिकट {N} दिन से पेंडिंग है, अभी बताएँ लगा पाएँगे या नहीं</td><td>This ticket has been pending for {N} day(s); tell us now if you can install or not</td></tr>
+<tr><td>Body, day +1 or +2</td><td>ग्राहक अब भी इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो {removal_date} की रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>The customer is still waiting. If it isn't installed, this ticket is removed on the night of {removal_date} and service status drops.</td></tr>
+<tr><td>Body, last day</td><td>आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>Today is the last day. If it isn't installed, this ticket is removed tonight and service status drops.</td></tr>
+<tr><td>Earning line: the install's payout, as on the ticket's earning line; no amount, no line</td><td>इस कनेक्शन पर ₹{payout} कमाएँ</td><td>Earn ₹{payout} on this connection</td></tr>
+<tr><td>Cancel note</td><td>नहीं लगा सकते तो कैंसिल करके सही वजह बताएँ। वजह सही निकली तो सेवा स्थिति पर असर नहीं पड़ेगा।</td><td>If you can't, cancel and give the real reason. If it checks out, service status isn't affected.</td></tr>
+<tr><td>Main button</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
+<tr><td>Second button</td><td>कनेक्शन नहीं लगा सकता</td><td>Can't install the connection</td></tr>
+<tr><td>Close</td><td>✕, no words</td><td>—</td></tr>
+</tbody>
+</table></div>
+
+<h3>Ticket buttons, confirm sheet and result</h3>
+<div class="tablewrap"><table class="txt">
+<thead><tr><th scope="col">Part</th><th scope="col">Hindi</th><th scope="col">English</th></tr></thead>
+<tbody>
+<tr><td>Bottom bar, main button</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
+<tr><td>Bottom bar, second button</td><td>कनेक्शन नहीं लगा सकता</td><td>Can't install the connection</td></tr>
+<tr><td>Confirm sheet, title</td><td>आज इंस्टॉल करेंगे?</td><td>Will you install today?</td></tr>
+<tr><td>Confirm sheet, body</td><td>बताने पर आज इस काम के रिमाइंडर नहीं आएँगे। {removal_date} की रात तक इंस्टॉल नहीं हुआ तो यह टिकट हटा दिया जाएगा।</td><td>Once you tell us, today's reminders for this job stop. If it isn't installed by the night of {removal_date}, this ticket is removed.</td></tr>
+<tr><td>Confirm sheet, main button</td><td>हाँ, आज इंस्टॉल करेंगे</td><td>Yes, we'll install today</td></tr>
+<tr><td>Confirm sheet, second button</td><td>वापस जाएँ</td><td>Go back</td></tr>
+<tr><td>After confirming (toast)</td><td>जवाब दर्ज हो गया</td><td>Answer recorded</td></tr>
+<tr><td>Sending failed, inside the sheet</td><td>जवाब नहीं भेजा जा सका, कुछ नहीं बदला। दोबारा कोशिश करें।</td><td>Couldn't send the answer; nothing changed. Try again.</td></tr>
+<tr><td>Retry button</td><td>फिर से भेजें</td><td>Send again</td></tr>
+</tbody>
+</table></div>
+<p>Cancelling keeps the app's reason sheet as it is ("आप यह काम क्यों नहीं कर पाएँगे?"); only the "दिन बदल लेता हूँ" sheet before it is skipped.</p>
+
+<h3>Open points for v2</h3>
+<ul>
+<li><b>Title length.</b> The new titles run to about 57 characters, so a narrow phone may cut the end ("…या नहीं"). The start still says the ticket is pending; if cuts are common, the ask can move to the body.</li>
+<li><b>Several tickets.</b> One title can't count days for several tickets, so P3 and P4 say "{N} टिकट पेंडिंग हैं" before the same ask.</li>
+<li><b>Cancel note.</b> Earlier drafts said cancelling costs nothing "सिवाय ‘टेक्नीशियन नहीं है’". The app's own wording has no exception, so v1 leaves it out. Is there one?</li>
+<li><b>Day +1 update line.</b> The spec tab's table reads "यह इंस्टॉल कल से नहीं हुआ" (your edit), the ticket line here "यह काम कल से पेंडिंग है", and the pushes now "यह टिकट 1 दिन से पेंडिंग है". One wording for all three?</li>
+</ul>
+
+</article>
+<footer>
+<p>Copy of the doc "Missed-slot nudges: push logic, timing and copy", both tabs, as of 27 Nov 2026.</p>
+</footer>
+</main>
+</body>
+</html>

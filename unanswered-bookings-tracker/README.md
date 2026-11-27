@@ -6,6 +6,7 @@ Live pages:
 
 - Problem statement: https://vikashpd.github.io/unanswered-bookings-tracker/problem.html
 - Solution (diagnosis and next steps): https://vikashpd.github.io/unanswered-bookings-tracker/solution.html
+- Nudges (push logic, timing and copy): https://vikashpd.github.io/unanswered-bookings-tracker/nudges.html
 - Daily tracker: https://vikashpd.github.io/unanswered-bookings-tracker/
 
 ## Files
@@ -14,6 +15,7 @@ Live pages:
 | --- | --- |
 | `index.html` | The daily tracker page. It reads the two data files below. |
 | `problem.html` | A copy of the problem statement doc. Its text is static and is updated by hand when the doc changes. |
+| `nudges.html` | A copy of the doc "Missed-slot nudges: push logic, timing and copy", both tabs (the spec and Copy v1). Static, updated by hand when the doc changes. |
 | `solution.html` | A copy of the solution doc. Its text is static and is updated by hand when the doc changes; its chart reads the same data files as the tracker. |
 | `tracker-chart.js` | The chart and summary numbers, shared by both pages. |
 | `img/silent-days.png` | The timeline in the solution page: what a CSP hears about a booking on and after the slot day. |
