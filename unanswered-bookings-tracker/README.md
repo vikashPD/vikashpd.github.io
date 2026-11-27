@@ -5,8 +5,8 @@ A daily tracker of Wiom install bookings that go unanswered after a technician i
 Live pages:
 
 - Problem statement: https://vikashpd.github.io/unanswered-bookings-tracker/problem.html
-- Solution (diagnosis and next steps): https://vikashpd.github.io/unanswered-bookings-tracker/solution.html
-- Nudges (push logic, timing and copy): https://vikashpd.github.io/unanswered-bookings-tracker/nudges.html
+- Diagnosis (diagnosis and next steps): https://vikashpd.github.io/unanswered-bookings-tracker/solution.html
+- V0 line items (push logic, timing and copy): https://vikashpd.github.io/unanswered-bookings-tracker/nudges.html
 - Daily tracker: https://vikashpd.github.io/unanswered-bookings-tracker/
 
 ## Files
