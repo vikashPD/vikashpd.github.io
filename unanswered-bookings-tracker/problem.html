@@ -100,12 +100,12 @@ footer p{margin:4px 0}
 
 <h2>The problem to solve</h2>
 <p>CSPs accept install bookings and assign a technician/self, but for 21–35 bookings a day the CSP never answers: no install, no new time, no reason. The task stays open until the system times it out four days after the slot day. By then the customer is usually gone, and only 7–10% of these bookings are ever installed.</p>
-<p><b>What design will own: no booking goes unanswered.</b> Every booking past its slot day gets an answer from the CSP within a day, in one of three ways:</p>
+<p><b>What design will own: no booking goes unanswered.</b> Every booking past its slot day gets an answer from the CSP within a day, in one of two ways:</p>
 <ul>
 <li><b>Installed</b>, even if a day late.</li>
-<li><b>Rescheduled</b> to a new day, and the customer is told.</li>
 <li><b>Cancelled with a reason</b>, so the booking can go to another CSP while the customer still wants it.</li>
 </ul>
+<p>There is no third answer: once the slot day has passed, the CSP can no longer reschedule the booking (GROW-287).</p>
 <p>Design owns getting the answer; ops owns fixing the reasons behind it, such as device stock or technician capacity. We start with install tasks and can extend the same rule to service, NetBox pickup and recharge tickets.</p>
 
 <h3>Jobs to be done: the customer</h3>
@@ -115,11 +115,11 @@ footer p{margin:4px 0}
 <p><b>Social:</b> When I've told my family the internet is coming on a set day, I want it to arrive as promised, so I don't look like I made a poor choice in front of them.</p>
 
 <h3>Jobs to be done: the CSP</h3>
-<p><b>Functional:</b> When I can't do an install on its slot day, I want to give a new day or a reason in a few taps, so the customer and Wiom know where it stands without a call.</p>
+<p><b>Functional:</b> When I can't do an install on its slot day, I want to say I'll install today or give a reason, in a few taps, so the customer and Wiom know where it stands without a call.</p>
 <p><b>Emotional:</b> When I've missed a visit, I want to say so without feeling blamed, so staying silent isn't the easier choice.</p>
 
 <h3>How might we</h3>
-<p><b>How might we make sure every booking past its slot day gets an answer from the CSP within a day: installed, rescheduled, or cancelled with a reason?</b></p>
+<p><b>How might we make sure every booking past its slot day gets an answer from the CSP within a day: installed or cancelled with a reason?</b></p>
 
 <h3>What we need to find out</h3>
 <p>We don't yet know why CSPs leave these bookings unanswered. Before choosing any fix, we need answers to these questions:</p>
@@ -137,7 +137,7 @@ footer p{margin:4px 0}
 <thead><tr><th scope="col">Metric</th><th scope="col">Baseline (October)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Bookings removed by the system with no answer from the CSP</th><td>1,070 (10.6% of assigned tasks)</td></tr>
-<tr><th scope="row">Missed slot days answered within a day (installed, rescheduled, or closed with a reason)</th><td>Not tracked yet</td></tr>
+<tr><th scope="row">Missed slot days answered within a day (installed or closed with a reason)</th><td>Not tracked yet</td></tr>
 <tr><th scope="row">Tasks closed by the CSP with a reason</th><td>1,841 (18.2% of assigned tasks)</td></tr>
 <tr><th scope="row">Days from slot day to the timeout</th><td>4 days</td></tr>
 <tr><th scope="row">Share of these bookings that end in an install</th><td>9.9%</td></tr>
@@ -147,7 +147,7 @@ footer p{margin:4px 0}
 </tbody>
 </table></div>
 <p><b>Target: no booking removed without an answer.</b> Cut bookings the system removes with no answer from 10.6% of tasks with a technician assigned to near zero. Every missed slot day gets an answer within a day. Installs must not drop below today's 63.1%: each booking installed instead of lost saves ₹1,100 in acquisition spend.</p>
-<p>These targets are provisional. We'll set exact numbers after the first test, once we see how many answers are installs, new days or handoffs.</p>
+<p>These targets are provisional. We'll set exact numbers after the first test, once we see how many answers are installs or handoffs.</p>
 
 <h2>Next steps: find out why</h2>
 <p>Owner for every step, and for measuring the 10.6%: Design. Dates work back from the 27 Nov evidence checkpoint and the 30 Nov close.</p>
