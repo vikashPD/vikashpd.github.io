@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed-slot nudges · final screens (phase 1) · plain export</title>
+<style>
+body{font-family:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;color:#161021;margin:0;background:#FAF9FC;line-height:1.5}
+main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 8px} h2{font-size:19px;margin:0 0 8px}
+section{background:#fff;border:1px solid #E5E1EA;border-radius:16px;padding:20px;margin:20px 0}
+aside{background:#fff;border:1px solid #E5E1EA;border-radius:12px;padding:4px 16px;margin:12px 0;font-size:15px}
+.pair{display:flex;gap:20px;flex-wrap:wrap} figure{margin:0} img{border:1px solid #E5E1EA;border-radius:12px;display:block;max-width:100%;height:auto}
+figcaption{font-size:13px;color:#5C5570;margin-top:6px} a{color:#D9008D} code{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Missed-slot nudges · final screens (phase 1)</h1>
+<p>Plain export of the design canvas for people and agents without Claude access: no sign-in, no scripts. Last updated 1 Dec 2026 (copy of 1 Dec).
+Each screen has a PNG (360 × 800 dp at 2x) and an HTML file with the exact styles: open the HTML to read sizes, colours and copy.
+The boxed version marks what changes; the clean version is the screen as the CSP sees it.</p>
+<p>Tickets: <b>GROW-298</b> (app, screens 3 to 9) · <b>GROW-296</b> (backend: update line, Home order, 11 AM event) · Spec: <a href="../nudges.html">V0 line items</a>.</p>
+<aside><p>How to read this canvas</p>
+<ul><li>NEW: a new screen, sheet or state.</li><li>CHANGED: an existing screen; only the parts in a blue dashed box change.</li><li>NO UI CHANGE: looks the same as today; only its place, data or flow changes (gray box).</li></ul>
+<p>Who builds it: App = GROW-298 · Backend = GROW-296 · CleverTap = Growth team.</p></aside><aside><p>How phase 1 works</p>
+<ul><li>9 AM: each missed booking gets a new update line in its ticket, and its card goes to the top of Home.</li><li>11 AM: one push per CSP owner, only if a missed ticket hasn&#x27;t been opened or answered since 9 AM on its day +1. Technicians get none.</li><li>Opening the ticket: the CleverTap pop-up, once a day per booking. Never on Home.</li><li>Answers: install today (confirm sheet) or can&#x27;t install (reason sheet straight away; no new day after the slot day).</li></ul></aside><aside><p>Example on every screen</p>
+<p>Slot day 24 Nov · today 25 Nov (day +1) · removed on the night of 27 Nov · payout ₹300 is an example; with no amount there is no earning line. Names and address are made up.</p>
+<p>Style: Wiom design system from the builder repo (Noto Sans, brand pink #D9008D, element-first tokens).</p></aside><aside><p>To confirm</p>
+<ul><li>The ticket bar stacks the two answers: the Hindi labels don&#x27;t fit side by side at 360 dp.</li><li>The pop-up is a CleverTap in-app, so its final look depends on the template the Growth team picks.</li><li>The reason list and its order come from the server.</li></ul></aside>
+<section id="s1">
+<h2>1 · NEW push (CleverTap) · no app change</h2>
+<ul><li>CleverTap sends it at 11 AM from the backend&#x27;s event (GROW-296); Growth sets the copy.</li><li>A tap opens the ticket: INSTALL_TASK_DRILLDOWN works today.</li></ul>
+<div class="pair">
+<figure><a href="01-main.png"><img src="01-main.png" width="360" alt="Screen 1, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="01-main.html">HTML</a></figcaption></figure>
+<figure><a href="01-main-clean.png"><img src="01-main-clean.png" width="360" alt="Screen 1, clean"></a><figcaption>Clean screen · <a href="01-main-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s2">
+<h2>2 · NO UI CHANGE · Home: card moves to the top</h2>
+<ul><li>Home and the card look the same as today.</li><li>Only the card&#x27;s place changes: from 9 AM the backend puts the missed booking on top (GROW-296).</li><li>A tap opens the ticket, as today.</li></ul>
+<div class="pair">
+<figure><a href="02-home.png"><img src="02-home.png" width="360" alt="Screen 2, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="02-home.html">HTML</a></figcaption></figure>
+<figure><a href="02-home-clean.png"><img src="02-home-clean.png" width="360" alt="Screen 2, clean"></a><figcaption>Clean screen · <a href="02-home-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s3">
+<h2>3 · CHANGED · Ticket, day +1: update line and two answers</h2>
+<ul><li>1. New update line on top: backend text (GROW-296). The Updates list already shows it, so no app change.</li><li>2. Bottom bar (app, GROW-298): while CONFIRM_INSTALL_TODAY is offered, two stacked answers replace इंस्टॉलेशन शुरू करें and its hint.</li></ul>
+<p>The rest of the ticket is unchanged.</p>
+<div class="pair">
+<figure><a href="03-ticket.png"><img src="03-ticket.png" width="360" alt="Screen 3, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="03-ticket.html">HTML</a></figcaption></figure>
+<figure><a href="03-ticket-clean.png"><img src="03-ticket-clean.png" width="360" alt="Screen 3, clean"></a><figcaption>Clean screen · <a href="03-ticket-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s4">
+<h2>4 · NEW (CleverTap) · Pop-up in the ticket, day +1</h2>
+<ul><li>Growth builds its look and copy in CleverTap.</li><li>App (GROW-298): allow in-apps on this ticket screen only, send missed_install_opened once per ticket per day, and open the sheets from its buttons.</li><li>Never on Home.</li></ul>
+<div class="pair">
+<figure><a href="04-popup.png"><img src="04-popup.png" width="360" alt="Screen 4, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="04-popup.html">HTML</a></figcaption></figure>
+<figure><a href="04-popup-clean.png"><img src="04-popup-clean.png" width="360" alt="Screen 4, clean"></a><figcaption>Clean screen · <a href="04-popup-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s5">
+<h2>5 · NEW (CleverTap) · Pop-up, last day</h2>
+<ul><li>Last-day title and body, from the event&#x27;s days_pending and is_last_day.</li><li>No app work beyond screen 4.</li></ul>
+<div class="pair">
+<figure><a href="05-popuplast.png"><img src="05-popuplast.png" width="360" alt="Screen 5, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="05-popuplast.html">HTML</a></figcaption></figure>
+<figure><a href="05-popuplast-clean.png"><img src="05-popuplast-clean.png" width="360" alt="Screen 5, clean"></a><figcaption>Clean screen · <a href="05-popuplast-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s6">
+<h2>6 · NEW · Confirm: आज इंस्टॉल करेंगे?</h2>
+<ul><li>Opens from आज इंस्टॉल करेंगे on the bar, the pop-up or a push link.</li><li>Primary calls POST /api/candidates/{id}/actions/confirm-install-today.</li><li>200 → screen 8 · 409 → close and refetch · other error → screen 7.</li></ul>
+<div class="pair">
+<figure><a href="06-confirm.png"><img src="06-confirm.png" width="360" alt="Screen 6, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="06-confirm.html">HTML</a></figcaption></figure>
+<figure><a href="06-confirm-clean.png"><img src="06-confirm-clean.png" width="360" alt="Screen 6, clean"></a><figcaption>Clean screen · <a href="06-confirm-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s7">
+<h2>7 · NEW state · Sending failed, inside the sheet</h2>
+<ul><li>Inline message; Primary becomes फिर से भेजें.</li><li>Nothing changes. No dialog, no toast.</li></ul>
+<div class="pair">
+<figure><a href="07-failed.png"><img src="07-failed.png" width="360" alt="Screen 7, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="07-failed.html">HTML</a></figcaption></figure>
+<figure><a href="07-failed-clean.png"><img src="07-failed-clean.png" width="360" alt="Screen 7, clean"></a><figcaption>Clean screen · <a href="07-failed-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s8">
+<h2>8 · CHANGED · Answer recorded</h2>
+<ul><li>1. Toast जवाब दर्ज हो गया (app, new).</li><li>2. New update line on top (backend text).</li></ul>
+<p>The bar goes back to today&#x27;s इंस्टॉलेशन शुरू करें and hint: no change.</p>
+<div class="pair">
+<figure><a href="08-recorded.png"><img src="08-recorded.png" width="360" alt="Screen 8, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="08-recorded.html">HTML</a></figcaption></figure>
+<figure><a href="08-recorded-clean.png"><img src="08-recorded-clean.png" width="360" alt="Screen 8, clean"></a><figcaption>Clean screen · <a href="08-recorded-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s9">
+<h2>9 · NO UI CHANGE · Reason sheet opens straight away</h2>
+<ul><li>Only the flow changes (app, GROW-298): after the slot day the CSP can&#x27;t reschedule any more (GROW-287), so skip यह काम छोड़ रहे हैं? and open this sheet straight away, from the bar, the ⋮ menu or a deep link.</li></ul>
+<div class="pair">
+<figure><a href="09-reason.png"><img src="09-reason.png" width="360" alt="Screen 9, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="09-reason.html">HTML</a></figcaption></figure>
+<figure><a href="09-reason-clean.png"><img src="09-reason-clean.png" width="360" alt="Screen 9, clean"></a><figcaption>Clean screen · <a href="09-reason-clean.html">HTML</a></figcaption></figure>
+</div>
+</section>
+</main>
+</body>
+</html>
