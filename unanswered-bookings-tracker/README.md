@@ -23,18 +23,16 @@ Live pages:
 | `data/releases.json` | The release markers on the chart. |
 | `data/target.json` | The target the chart highlights: the share to reach and by when (5% by 30 Dec 2026). |
 | `query.sql` | The query that produces `data/tracker.json` (Wiom Metabase, Snowflake database 113). |
-| `scripts/refresh_from_metabase.py` | Runs the query with a Metabase API key and rewrites `data/tracker.json`. |
+| `scripts/refresh_from_dashboard.py` | Copies the numbers from the B2I journey dashboard's `data/unanswered_tracker.json`, checks them and rewrites `data/tracker.json`. Run by the GitHub Action. |
+| `scripts/refresh_from_metabase.py` | Runs `query.sql` directly with a Metabase API key (`METABASE_API_KEY`). Kept for a manual run; the Action no longer uses it. |
 
 ## How it updates
 
-Nobody's computer needs to be on.
+Nobody's computer needs to be on, and this repo needs no key.
 
-1. Every morning at about 9:45 AM IST the GitHub Action `.github/workflows/refresh-unanswered-tracker.yml` runs `scripts/refresh_from_metabase.py`. It runs `query.sql` in Wiom's Metabase with an API key, checks the result, rewrites `data/tracker.json` and republishes the page. If the result looks wrong (too few days, missing columns, odd counts) it stops and leaves the last good data in place, and the run shows as failed in the Actions tab.
-2. At about 11:15 AM IST a scheduled Claude task copies the same numbers into the chart in the solution doc.
-
-### One-time setup
-
-Add a repository secret named `METABASE_API_KEY` (Settings → Secrets and variables → Actions → New repository secret). The key is created in Metabase under Admin settings → Authentication → API keys, and its group needs permission to run SQL on the Snowflake database (Metabase database 113). Until the secret exists, the Action skips without changing anything.
+1. The B2I journey dashboard (vikaswiom.github.io/wiom-b2i-journey-dashboard) runs this tracker's query (`unanswered_tracker.sql` in that repo, the same as `query.sql` here) in Wiom's Metabase with each of its refreshes, about every 3 hours, and publishes the result as `data/unanswered_tracker.json`.
+2. Every 3 hours the GitHub Action `.github/workflows/refresh-unanswered-tracker.yml` runs `scripts/refresh_from_dashboard.py`. It copies that file, checks it (enough days, starting 1 Oct, latest day no more than 2 days before yesterday, counts that add up), and rewrites `data/tracker.json` and republishes the page only when the numbers changed. If the file looks wrong it stops and leaves the last good data in place, and the run shows as failed in the Actions tab.
+3. At about 11:15 AM IST a scheduled Claude task copies the same numbers into the chart in the solution doc.
 
 To run it straight away: Actions → Refresh unanswered bookings tracker → Run workflow.
 

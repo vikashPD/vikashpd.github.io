@@ -1,11 +1,13 @@
-# Refreshes unanswered-bookings-tracker/data/tracker.json from Wiom's Metabase
-# every morning and republishes the page. Needs the repository secret
-# METABASE_API_KEY; until it exists the run skips without changing anything.
+# Refreshes unanswered-bookings-tracker/data/tracker.json and republishes the page.
+# The numbers come from the B2I journey dashboard, which runs this tracker's query in
+# Wiom's Metabase with each of its refreshes (about every 3 hours) and publishes
+# data/unanswered_tracker.json. This repo needs no key; a commit is made only when
+# the numbers changed.
 name: Refresh unanswered bookings tracker
 
 on:
   schedule:
-    - cron: '13 4 * * *'  # 09:43 IST every day (GitHub may start it a little late)
+    - cron: '50 */3 * * *'  # every 3 hours, about half an hour after the dashboard's run (GitHub may start it late)
   workflow_dispatch:
 
 permissions:
@@ -23,10 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pull the numbers from Metabase
-        env:
-          METABASE_API_KEY: ${{ secrets.METABASE_API_KEY }}
-        run: python3 unanswered-bookings-tracker/scripts/refresh_from_metabase.py
+      - name: Copy the numbers from the B2I journey dashboard
+        run: python3 unanswered-bookings-tracker/scripts/refresh_from_dashboard.py
 
       - name: Commit and publish
         env:
@@ -36,7 +36,7 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Daily data refresh $(TZ=Asia/Kolkata date +%F)"
+          git commit -m "Data refresh $(TZ=Asia/Kolkata date '+%F %H:%M') IST"
           git pull --rebase --quiet origin main
           git push origin HEAD:main
           # A push made with the workflow's own token may not start a Pages build, so ask for one.
