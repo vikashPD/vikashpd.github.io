@@ -17,17 +17,17 @@ figcaption{font-size:13px;color:#5C5570;margin-top:6px} a{color:#D9008D} code{fo
 <body>
 <main>
 <h1>Missed-slot nudges · final screens (phase 1)</h1>
-<p>Plain export of the design canvas for people and agents without Claude access: no sign-in, no scripts. Last updated 1 Dec 2026 (copy of 1 Dec).
+<p>Plain export of the design canvas for people and agents without Claude access: no sign-in, no scripts. Last updated 2 Dec 2026: the CleverTap pop-up is replaced by the app's missed-slot sheet (screens 4 and 5).
 Each screen has a PNG (360 × 800 dp at 2x) and an HTML file with the exact styles: open the HTML to read sizes, colours and copy.
 The boxed version marks what changes; the clean version is the screen as the CSP sees it.</p>
 <p>Tickets: <b>GROW-298</b> (app, screens 3 to 9) · <b>GROW-296</b> (backend: update line, Home order, 11 AM event) · Spec: <a href="../nudges.html">V0 line items</a>.</p>
 <aside><p>How to read this canvas</p>
 <ul><li>NEW: a new screen, sheet or state.</li><li>CHANGED: an existing screen; only the parts in a blue dashed box change.</li><li>NO UI CHANGE: looks the same as today; only its place, data or flow changes (gray box).</li></ul>
-<p>Who builds it: App = GROW-298 · Backend = GROW-296 · CleverTap = Growth team.</p></aside><aside><p>How phase 1 works</p>
-<ul><li>9 AM: each missed booking gets a new update line in its ticket, and its card goes to the top of Home.</li><li>11 AM: one push per CSP owner, only if a missed ticket hasn&#x27;t been opened or answered since 9 AM on its day +1. Technicians get none.</li><li>Opening the ticket: the CleverTap pop-up, once a day per booking. Never on Home.</li><li>Answers: install today (confirm sheet) or can&#x27;t install (reason sheet straight away; no new day after the slot day).</li></ul></aside><aside><p>Example on every screen</p>
+<p>Who builds it: App = GROW-298 · Backend = GROW-296 · CleverTap push = Growth team.</p></aside><aside><p>How phase 1 works</p>
+<ul><li>9 AM: each missed booking gets a new update line in its ticket, and its card goes to the top of Home.</li><li>11 AM: one push per CSP owner, only if a missed ticket hasn&#x27;t been opened or answered since 9 AM on its day +1. Technicians get none.</li><li>Opening the ticket: the app&#x27;s missed-slot sheet opens every time, while the answer is offered. Never on Home.</li><li>Answers: install today (confirm sheet) or can&#x27;t install (reason sheet straight away; no new day after the slot day).</li></ul></aside><aside><p>Example on every screen</p>
 <p>Slot day 24 Nov · today 25 Nov (day +1) · removed on the night of 27 Nov · payout ₹300 is an example; with no amount there is no earning line. Names and address are made up.</p>
 <p>Style: Wiom design system from the builder repo (Noto Sans, brand pink #D9008D, element-first tokens).</p></aside><aside><p>To confirm</p>
-<ul><li>The ticket bar stacks the two answers: the Hindi labels don&#x27;t fit side by side at 360 dp.</li><li>The pop-up is a CleverTap in-app, so its final look depends on the template the Growth team picks.</li><li>The reason list and its order come from the server.</li></ul></aside>
+<ul><li>The ticket bar stacks the two answers: the Hindi labels don&#x27;t fit side by side at 360 dp.</li><li>Missed-slot sheet with no day count or no removal date: title without the number, body &quot;जल्द ही हटा दिया जाएगा&quot; (PRD R6c).</li><li>The reason list and its order come from the server.</li></ul></aside>
 <section id="s1">
 <h2>1 · NEW push (CleverTap) · no app change</h2>
 <ul><li>CleverTap sends it at 11 AM from the backend&#x27;s event (GROW-296); Growth sets the copy.</li><li>A tap opens the ticket: INSTALL_TASK_DRILLDOWN works today.</li></ul>
@@ -51,22 +51,22 @@ The boxed version marks what changes; the clean version is the screen as the CSP
 <figure><a href="03-ticket-clean.png"><img src="03-ticket-clean.png" width="360" alt="Screen 3, clean"></a><figcaption>Clean screen · <a href="03-ticket-clean.html">HTML</a></figcaption></figure>
 </div>
 </section><section id="s4">
-<h2>4 · NEW (CleverTap) · Pop-up in the ticket, day +1</h2>
-<ul><li>Growth builds its look and copy in CleverTap.</li><li>App (GROW-298): allow in-apps on this ticket screen only, send missed_install_opened once per ticket per day, and open the sheets from its buttons.</li><li>Never on Home.</li></ul>
+<h2>4 · NEW · Missed-slot sheet in the ticket, day +1 (app)</h2>
+<ul><li>Replaces the CleverTap pop-up (2 Dec). The app builds it; words are in PRD R6.</li><li>Opens every time the ticket opens while CONFIRM_INSTALL_TODAY is offered, once details load. Not on a reload, not when a confirm or cancel push link opened the ticket. Never on Home.</li><li>आज इंस्टॉल करेंगे → confirm sheet (6) · कनेक्शन नहीं लगा सकता → reason sheet (9) · ✕, back or outside closes it.</li></ul>
 <div class="pair">
-<figure><a href="04-popup.png"><img src="04-popup.png" width="360" alt="Screen 4, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="04-popup.html">HTML</a></figcaption></figure>
-<figure><a href="04-popup-clean.png"><img src="04-popup-clean.png" width="360" alt="Screen 4, clean"></a><figcaption>Clean screen · <a href="04-popup-clean.html">HTML</a></figcaption></figure>
+<figure><a href="04-missedsheet.png"><img src="04-missedsheet.png" width="360" alt="Screen 4, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="04-missedsheet.html">HTML</a></figcaption></figure>
+<figure><a href="04-missedsheet-clean.png"><img src="04-missedsheet-clean.png" width="360" alt="Screen 4, clean"></a><figcaption>Clean screen · <a href="04-missedsheet-clean.html">HTML</a></figcaption></figure>
 </div>
 </section><section id="s5">
-<h2>5 · NEW (CleverTap) · Pop-up, last day</h2>
-<ul><li>Last-day title and body, from the event&#x27;s days_pending and is_last_day.</li><li>No app work beyond screen 4.</li></ul>
+<h2>5 · NEW · Missed-slot sheet, last day (app)</h2>
+<ul><li>Last-day body when is_last_missed_day is true; the number comes from missed_slot_days_pending.</li><li>No day count from the backend: title without the number.</li></ul>
 <div class="pair">
-<figure><a href="05-popuplast.png"><img src="05-popuplast.png" width="360" alt="Screen 5, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="05-popuplast.html">HTML</a></figcaption></figure>
-<figure><a href="05-popuplast-clean.png"><img src="05-popuplast-clean.png" width="360" alt="Screen 5, clean"></a><figcaption>Clean screen · <a href="05-popuplast-clean.html">HTML</a></figcaption></figure>
+<figure><a href="05-missedsheetlast.png"><img src="05-missedsheetlast.png" width="360" alt="Screen 5, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="05-missedsheetlast.html">HTML</a></figcaption></figure>
+<figure><a href="05-missedsheetlast-clean.png"><img src="05-missedsheetlast-clean.png" width="360" alt="Screen 5, clean"></a><figcaption>Clean screen · <a href="05-missedsheetlast-clean.html">HTML</a></figcaption></figure>
 </div>
 </section><section id="s6">
 <h2>6 · NEW · Confirm: आज इंस्टॉल करेंगे?</h2>
-<ul><li>Opens from आज इंस्टॉल करेंगे on the bar, the pop-up or a push link.</li><li>Primary calls POST /api/candidates/{id}/actions/confirm-install-today.</li><li>200 → screen 8 · 409 → close and refetch · other error → screen 7.</li></ul>
+<ul><li>Opens from आज इंस्टॉल करेंगे on the bar, the missed-slot sheet or a push link.</li><li>Primary calls POST /api/candidates/{id}/actions/confirm-install-today.</li><li>200 → screen 8 · 409 → close and refetch · other error → screen 7.</li></ul>
 <div class="pair">
 <figure><a href="06-confirm.png"><img src="06-confirm.png" width="360" alt="Screen 6, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="06-confirm.html">HTML</a></figcaption></figure>
 <figure><a href="06-confirm-clean.png"><img src="06-confirm-clean.png" width="360" alt="Screen 6, clean"></a><figcaption>Clean screen · <a href="06-confirm-clean.html">HTML</a></figcaption></figure>
@@ -88,7 +88,7 @@ The boxed version marks what changes; the clean version is the screen as the CSP
 </div>
 </section><section id="s9">
 <h2>9 · NO UI CHANGE · Reason sheet opens straight away</h2>
-<ul><li>Only the flow changes (app, GROW-298): after the slot day the CSP can&#x27;t reschedule any more (GROW-287), so skip यह काम छोड़ रहे हैं? and open this sheet straight away, from the bar, the ⋮ menu or a deep link.</li></ul>
+<ul><li>Only the flow changes (app, GROW-298): after the slot day the CSP can&#x27;t reschedule any more (GROW-287), so skip यह काम छोड़ रहे हैं? and open this sheet straight away, from the bar, the ⋮ menu, the missed-slot sheet or a deep link.</li></ul>
 <div class="pair">
 <figure><a href="09-reason.png"><img src="09-reason.png" width="360" alt="Screen 9, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="09-reason.html">HTML</a></figcaption></figure>
 <figure><a href="09-reason-clean.png"><img src="09-reason-clean.png" width="360" alt="Screen 9, clean"></a><figcaption>Clean screen · <a href="09-reason-clean.html">HTML</a></figcaption></figure>
