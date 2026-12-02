@@ -74,13 +74,13 @@ button{font-family:inherit}
 <div style="position: absolute; inset: 0; background: rgba(22, 16, 33, 0.5)"></div>
 <div role="dialog" aria-label="यह टिकट 1 दिन से पेंडिंग है, अभी बताएँ लगा पाएँगे या नहीं" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; box-shadow: 0 -8px 24px rgba(22, 16, 33, 0.12); padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px">
 <div aria-hidden="true" style="display: block; position: absolute; inset: 4px; border: 2px dashed #2563EB; border-radius: 20px 20px 8px 8px; pointer-events: none"></div>
-<div aria-hidden="true" style="display: block; position: absolute; top: -13px; left: 16px; background: #2563EB; color: #FFFFFF; border-radius: 9999px; padding: 1px 8px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none">NEW · App: missed-slot sheet</div>
+<div aria-hidden="true" style="display: block; position: absolute; top: -13px; left: 16px; background: #2563EB; color: #FFFFFF; border-radius: 9999px; padding: 1px 8px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none">NEW · App: missed-slot sheet, the one sheet for the answer</div>
 <div style="width: 32px; height: 4px; border-radius: 9999px; background: #D7D3E0; align-self: center"></div>
 <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-top: -4px">
 <div style="width: 48px; height: 48px; border-radius: 9999px; background: #FFE9A1; display: flex; align-items: center; justify-content: center">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#352D42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 </div>
-<button aria-label="बंद करें" style="width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#352D42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<button aria-label="बंद करें" style="width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#352D42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 20px; line-height: 28px; font-weight: 700">यह टिकट 1 दिन से पेंडिंग है, अभी बताएँ लगा पाएँगे या नहीं</div>
@@ -91,14 +91,19 @@ button{font-family:inherit}
 इस कनेक्शन पर ₹300 कमाएँ
 </div>
 <div style="font-size: 14px; line-height: 20px; color: #5C5570">नहीं लगा सकते तो कैंसिल करके सही वजह बताएँ। वजह सही निकली तो सेवा स्थिति पर असर नहीं पड़ेगा।</div>
+<div role="alert" style="position: relative; background: #FFE5E7; border-radius: 12px; padding: 12px; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; display: none">
+<div aria-hidden="true" style="display: none; position: absolute; inset: -5px; border: 2px dashed #2563EB; border-radius: 16px; pointer-events: none"></div>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D92130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+<span>जवाब नहीं भेजा जा सका, कुछ नहीं बदला। दोबारा कोशिश करें।</span>
+</div>
 <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
-<button style="height: 48px; border: 0; border-radius: 16px; background: #D9008D; color: #FFFFFF; font-size: 16px; line-height: 24px; font-weight: 600">आज इंस्टॉल करेंगे</button>
-<button style="height: 48px; border: 2px solid #D9008D; border-radius: 16px; background: transparent; color: #D9008D; font-size: 16px; line-height: 24px; font-weight: 600">कनेक्शन नहीं लगा सकता</button>
+<button style="height: 48px; border: 0; border-radius: 16px; background: #D9008D; color: #FFFFFF; font-size: 16px; line-height: 24px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><span aria-hidden="true" style="display: none; width: 18px; height: 18px; border-radius: 9999px; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #FFFFFF"></span>आज इंस्टॉल करेंगे</button>
+<button style="height: 48px; border: 2px solid #D9008D; border-radius: 16px; background: transparent; color: #D9008D; font-size: 16px; line-height: 24px; font-weight: 600; opacity: 1">कनेक्शन नहीं लगा सकता</button>
 </div>
 </div>
 <div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 88px; background: #FFFFFF; border: 2px dashed #2563EB; border-radius: 12px; padding: 10px 12px; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: #161021; overflow-wrap: anywhere; display: flex">
 <span style="font-weight: 700; color: #1D4ED8">App (GROW-298)</span>
-<span>Opens every time this ticket opens while CONFIRM_INSTALL_TODAY is offered, once its details load. Not on a reload, and not when a confirm or cancel push link opened the ticket. आज इंस्टॉल करेंगे → screen 6 · कनेक्शन नहीं लगा सकता → screen 9 · ✕ closes it.</span>
+<span>Opens every time this ticket opens while CONFIRM_INSTALL_TODAY is offered, once its details load; the bar's आज इंस्टॉल करेंगे and a push confirm link open it too. Not on a reload, not after a cancel link. आज इंस्टॉल करेंगे sends the answer (screens 6 to 8) · कनेक्शन नहीं लगा सकता → screen 9 · ✕ closes it.</span>
 </div>
 </div>
 </x-dc>

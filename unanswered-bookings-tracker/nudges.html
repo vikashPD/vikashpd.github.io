@@ -95,7 +95,6 @@ footer p{margin:4px 0}
 <tr><td>Update · not kept (optional)</td><td>Ticket's Updates, card on top of Home</td><td>The morning after "आज इंस्टॉल करेंगे", if the install didn't start</td><td>9 AM</td><td>कल आपने बताया था कि इंस्टॉल होगा, पर नहीं हुआ। आज लगाएं या कैंसिल करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>3</td></tr>
 <tr><td>Update · confirmed</td><td>Ticket's Updates</td><td>The CSP confirms "आज इंस्टॉल करेंगे"</td><td>At once</td><td>आपने बताया कि आज इंस्टॉल करेंगे। आज पूरा करें, नहीं तो सेवा स्थिति खराब होगी।</td><td>An answer</td></tr>
 <tr><td>Missed-slot sheet</td><td>Ticket</td><td>The CSP opens a missed booking's ticket</td><td>Every opening</td><td>यह टिकट 1 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</td><td>As its booking</td></tr>
-<tr><td>Confirm sheet</td><td>Ticket</td><td>A tap on "आज इंस्टॉल करेंगे" in the bottom bar or the missed-slot sheet</td><td>On tap</td><td>आज इंस्टॉल करेंगे?</td><td>An answer</td></tr>
 <tr><td>PN · P1</td><td>Phone, opens the booking</td><td>One booking pending, on day +1 or +2, not opened or answered since its day +1</td><td>11 AM</td><td>यह टिकट 1 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</td><td>2</td></tr>
 <tr><td>PN · P2</td><td>Phone, opens the booking</td><td>One booking pending, on its last day, not opened or answered since its day +1</td><td>11 AM</td><td>यह टिकट 3 दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</td><td>1</td></tr>
 <tr><td>PN · P3</td><td>Phone, opens the most urgent booking that triggered it</td><td>Two or more pending, none goes tonight, and one triggers</td><td>11 AM</td><td>2 टिकट पेंडिंग हैं, अभी बताएं लगा पाएंगे या नहीं</td><td>2</td></tr>
@@ -199,7 +198,7 @@ footer p{margin:4px 0}
 <h2 id="missed-slot-sheet">Missed-slot sheet in the ticket</h2>
 <p>When the CSP opens a missed booking's ticket, the app's own bottom sheet explains what's at stake and asks for an answer. It never opens on Home. It replaced the CleverTap pop-up on 2 Dec 2026: the app builds it in <a href="https://linear.app/wiom-reset/issue/GROW-298/app-install-today-confirmation-and-deep-links-to-it-and-to-the-cancel" rel="noopener">GROW-298</a>, so there is no in-app campaign to set up.</p>
 <ul>
-<li><b>When:</b> every time the CSP opens a missed booking's ticket, while the backend offers the answer. Not on a reload, and not when a push button already opened a sheet. ✕, back or a tap outside closes it.</li>
+<li><b>When:</b> every time the CSP opens a missed booking's ticket, while the backend offers the answer. The bar's "आज इंस्टॉल करेंगे" and a push confirm link open the same sheet; it is the only sheet for the answer. Not on a reload, and not when a cancel link opened the ticket. ✕, back or a tap outside closes it.</li>
 <li><b>Which booking:</b> the one whose ticket is open. Each button opens its sheet on that ticket.</li>
 </ul>
 <p><b>Copy</b></p>
@@ -212,7 +211,7 @@ footer p{margin:4px 0}
 <p><b>Money line</b>, kept (the install's payout, the same amount the ticket's earning line shows; when the server sends none, there is no line): इस कनेक्शन पर ₹{payout} कमाएँ</p>
 <p><b>Buttons</b></p>
 <ul>
-<li>Primary: आज इंस्टॉल करेंगे → the confirm sheet (GROW-298)</li>
+<li>Primary: आज इंस्टॉल करेंगे → sends the answer from this sheet; sending and "couldn't send" show inside it (GROW-298)</li>
 <li>Secondary: कनेक्शन नहीं लगा सकता → the cancel flow (GROW-298)</li>
 </ul>
 <h2 id="edge-cases">Edge cases</h2>
@@ -281,24 +280,19 @@ footer p{margin:4px 0}
 <tr><td>Body, last day</td><td>आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>Today is the last day. If it isn't installed, this install task is removed tonight and your Seva Sthithi drops.</td></tr>
 <tr><td>Earning line: the install's payout, as on the ticket's earning line; no amount, no line</td><td>इस कनेक्शन पर ₹{payout} कमाएँ</td><td>Earn ₹{payout} on this connection</td></tr>
 <tr><td>Cancel note</td><td>नहीं लगा सकते तो कैंसिल करके सही वजह बताएँ। वजह सही निकली तो सेवा स्थिति पर असर नहीं पड़ेगा।</td><td>If you can't, cancel and give the real reason. If it checks out, your Seva Sthithi isn't affected.</td></tr>
-<tr><td>Main button</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
+<tr><td>Main button (sends the answer)</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
 <tr><td>Second button</td><td>कनेक्शन नहीं लगा सकता</td><td>Can't install the connection</td></tr>
 <tr><td>Close</td><td>✕, no words</td><td>—</td></tr>
 </tbody>
 </table></div>
 
-<h3>Ticket buttons, confirm sheet and result</h3>
+<h3>Ticket buttons and result</h3>
 <div class="tablewrap"><table class="txt">
 <thead><tr><th scope="col">Part</th><th scope="col">Hindi</th><th scope="col">English</th></tr></thead>
 <tbody>
-<tr><td>Bottom bar, main button</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
+<tr><td>Bottom bar, main button (opens the missed-slot sheet)</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
 <tr><td>Bottom bar, second button</td><td>कनेक्शन नहीं लगा सकता</td><td>Can't install the connection</td></tr>
-<tr><td>Confirm sheet, title</td><td>आज इंस्टॉल करेंगे?</td><td>Will you install today?</td></tr>
-<tr><td>Confirm sheet, body</td><td>बताएं, ताकि आपकी सेवा स्थिति खराब न हो। यह टिकट {removal_date} को हट जाएगी।</td><td>Please respond to avoid impacting your Seva Sthithi. This install task will be removed on {removal_date}.</td></tr>
-<tr><td>Confirm sheet, body when there is no removal date</td><td>बताएं, ताकि आपकी सेवा स्थिति खराब न हो। यह जल्द ही हट जाएगी।</td><td>Please respond to avoid impacting your Seva Sthithi. It will be removed soon.</td></tr>
-<tr><td>Confirm sheet, main button</td><td>हाँ, आज इंस्टॉल करेंगे</td><td>Yes, we'll install today</td></tr>
-<tr><td>Confirm sheet, second button</td><td>वापस जाएँ</td><td>Go back</td></tr>
-<tr><td>After confirming (toast)</td><td>जवाब दर्ज हो गया</td><td>Answer recorded</td></tr>
+<tr><td>After the answer is recorded (toast)</td><td>जवाब दर्ज हो गया</td><td>Answer recorded</td></tr>
 <tr><td>Sending failed, inside the sheet</td><td>जवाब नहीं भेजा जा सका, कुछ नहीं बदला। दोबारा कोशिश करें।</td><td>Couldn't send the answer; nothing changed. Try again.</td></tr>
 <tr><td>Retry button</td><td>फिर से भेजें</td><td>Send again</td></tr>
 </tbody>
