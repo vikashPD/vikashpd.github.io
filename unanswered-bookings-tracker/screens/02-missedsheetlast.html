@@ -56,11 +56,15 @@ body{margin:0}
 
 <div style="position: relative; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #E8E4F0; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px">
 <div aria-hidden="true" style="display: none; position: absolute; left: 10px; right: 10px; top: 6px; bottom: 10px; border: 2px dashed #2563EB; border-radius: 20px; pointer-events: none"></div>
-<div aria-hidden="true" style="display: none; position: absolute; top: -12px; left: 12px; background: #2563EB; color: #FFFFFF; border-radius: 9999px; padding: 1px 8px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none">2 · App: two answers replace today's bar</div>
+<div aria-hidden="true" style="display: none; position: absolute; top: -12px; left: 12px; background: #2563EB; color: #FFFFFF; border-radius: 9999px; padding: 1px 8px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none">2 · App: two answers; they act straight away</div>
 <div aria-hidden="true" style="display: none; position: absolute; left: 10px; right: 10px; top: 6px; bottom: 10px; border: 2px dashed #898296; border-radius: 20px; pointer-events: none"></div>
 <div aria-hidden="true" style="display: none; position: absolute; top: -9px; right: 12px; background: #5C5570; color: #FFFFFF; border-radius: 9999px; padding: 1px 8px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none">No change: today's bar</div>
 
 <div style="display: flex; flex-direction: column; gap: 8px">
+<div role="alert" style="background: #FFE5E7; border-radius: 12px; padding: 12px; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; display: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D92130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+<span>जवाब नहीं भेजा जा सका, कुछ नहीं बदला। दोबारा कोशिश करें।</span>
+</div>
 <button style="height: 48px; border: 0; border-radius: 16px; background: #D9008D; color: #FFFFFF; font-size: 16px; line-height: 24px; font-weight: 600">आज इंस्टॉल करेंगे</button>
 <button style="height: 48px; border: 2px solid #D9008D; border-radius: 16px; background: transparent; color: #D9008D; font-size: 16px; line-height: 24px; font-weight: 600">कनेक्शन नहीं लगा सकता</button>
 </div>
@@ -96,7 +100,7 @@ body{margin:0}
 </div>
 <div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 88px; background: #FFFFFF; border: 2px dashed #2563EB; border-radius: 12px; padding: 10px 12px; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: #161021; overflow-wrap: anywhere; display: flex">
 <span style="font-weight: 700; color: #1D4ED8">App (GROW-298)</span>
-<span>Same sheet as screen 4. Last-day body when is_last_missed_day is true; the number comes from missed_slot_days_pending.</span>
+<span>Same sheet as screen 1. Last-day body when is_last_missed_day is true; the number comes from missed_slot_days_pending.</span>
 </div>
 </div>
 </x-dc></div>

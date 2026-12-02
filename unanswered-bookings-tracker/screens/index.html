@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Missed-slot nudges · final screens (phase 1) · plain export</title>
+<title>Missed-slot answers · final screens · plain export</title>
 <style>
 body{font-family:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;color:#161021;margin:0;background:#FAF9FC;line-height:1.5}
 main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
@@ -16,82 +16,75 @@ figcaption{font-size:13px;color:#5C5570;margin-top:6px} a{color:#D9008D} code{fo
 </head>
 <body>
 <main>
-<h1>Missed-slot nudges · final screens (phase 1)</h1>
-<p>Plain export of the design canvas for people and agents without Claude access: no sign-in, no scripts. Last updated 2 Dec 2026: the CleverTap pop-up is replaced by the app's missed-slot sheet (screens 4 and 5).
+<h1>Missed-slot answers · final screens</h1>
+<p>Plain export of the design canvas for people and agents without Claude access: no sign-in, no scripts. Last updated 2 Dec 2026: one flow, from the ticket. The missed-slot sheet opens by itself (screen 1); once it is closed, the same two answers in the bar act straight away (screens 7 and 8).
 Each screen has a PNG (360 × 800 dp at 2x) and an HTML file with the exact styles: open the HTML to read sizes, colours and copy.
 The boxed version marks what changes; the clean version is the screen as the CSP sees it.</p>
-<p>Tickets: <b>GROW-298</b> (app, screens 3 to 9) · <b>GROW-296</b> (backend: update line, Home order, 11 AM event) · Spec: <a href="../nudges.html">V0 line items</a>.</p>
+<p>Tickets: <b>GROW-298</b> (app, all screens) · <b>GROW-296</b> (backend: update line, Home order, 11 AM event) · Spec: <a href="../nudges.html">V0 line items</a>.</p>
 <aside><p>How to read this canvas</p>
 <ul><li>NEW: a new screen, sheet or state.</li><li>CHANGED: an existing screen; only the parts in a blue dashed box change.</li><li>NO UI CHANGE: looks the same as today; only its place, data or flow changes (gray box).</li></ul>
-<p>Who builds it: App = GROW-298 · Backend = GROW-296 · CleverTap push = Growth team.</p></aside><aside><p>How phase 1 works</p>
-<ul><li>9 AM: each missed booking gets a new update line in its ticket, and its card goes to the top of Home.</li><li>11 AM: one push per CSP owner, only if a missed ticket hasn&#x27;t been opened or answered since 9 AM on its day +1. Technicians get none.</li><li>Opening the ticket: the app&#x27;s missed-slot sheet opens every time, while the answer is offered. Never on Home.</li><li>Answers: install today (sent from the missed-slot sheet itself, one tap) or can&#x27;t install (reason sheet straight away; no new day after the slot day).</li></ul></aside><aside><p>Example on every screen</p>
+<p>Who builds it: App = GROW-298 · Backend = GROW-296 · CleverTap push = Growth team.</p></aside><aside><p>How it works</p>
+<ul><li>The CSP opens the ticket (from Home or a push). While the answer is offered, the missed-slot sheet opens by itself (1).</li><li>He answers in the sheet: install today (3 → 5) or can&#x27;t install (6).</li><li>Or he closes it: the same two answers sit in the ticket&#x27;s bar and act straight away (7).</li><li>The next time he opens the ticket, the sheet opens again, until the answer is no longer offered.</li><li>Backend (GROW-296): 9 AM update line and card on top of Home; 11 AM push.</li></ul></aside><aside><p>Example on every screen</p>
 <p>Slot day 24 Nov · today 25 Nov (day +1) · removed on the night of 27 Nov · payout ₹300 is an example; with no amount there is no earning line. Names and address are made up.</p>
 <p>Style: Wiom design system from the builder repo (Noto Sans, brand pink #D9008D, element-first tokens).</p></aside><aside><p>To confirm</p>
 <ul><li>The ticket bar stacks the two answers: the Hindi labels don&#x27;t fit side by side at 360 dp.</li><li>Missed-slot sheet with no day count or no removal date: title without the number, body &quot;जल्द ही हटा दिया जाएगा&quot; (PRD R6c).</li><li>The reason list and its order come from the server.</li></ul></aside>
 <section id="s1">
-<h2>1 · NEW push (CleverTap) · no app change</h2>
-<ul><li>CleverTap sends it at 11 AM from the backend&#x27;s event (GROW-296); Growth sets the copy.</li><li>A tap opens the ticket: INSTALL_TASK_DRILLDOWN works today.</li></ul>
+<h2>1 · NEW · Ticket opens: the missed-slot sheet opens by itself</h2>
+<ul><li>The CSP opens the ticket (Home card, push or any other way in). While CONFIRM_INSTALL_TODAY is offered, this sheet opens by itself, at once with the ticket, from the data the app holds.</li><li>Every time the ticket opens. Not on a reload, not after a cancel link, never on Home.</li><li>आज इंस्टॉल करेंगे → 3 · कनेक्शन नहीं लगा सकता → 6 · ✕, back or outside → 7.</li><li>No earning line, no cancel note. Words: PRD R6.</li></ul>
 <div class="pair">
-<figure><a href="01-main.png"><img src="01-main.png" width="360" alt="Screen 1, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="01-main.html">HTML</a></figcaption></figure>
-<figure><a href="01-main-clean.png"><img src="01-main-clean.png" width="360" alt="Screen 1, clean"></a><figcaption>Clean screen · <a href="01-main-clean.html">HTML</a></figcaption></figure>
+<figure><a href="01-missedsheet.png"><img src="01-missedsheet.png" width="360" alt="Screen 1, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="01-missedsheet.html">HTML</a></figcaption></figure>
+<figure><a href="01-missedsheet-clean.png"><img src="01-missedsheet-clean.png" width="360" alt="Screen 1, clean"></a><figcaption>Clean screen · <a href="01-missedsheet-clean.html">HTML</a></figcaption></figure>
 </div>
 </section><section id="s2">
-<h2>2 · NO UI CHANGE · Home: card moves to the top</h2>
-<ul><li>Home and the card look the same as today.</li><li>Only the card&#x27;s place changes: from 9 AM the backend puts the missed booking on top (GROW-296).</li><li>A tap opens the ticket, as today.</li></ul>
-<div class="pair">
-<figure><a href="02-home.png"><img src="02-home.png" width="360" alt="Screen 2, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="02-home.html">HTML</a></figcaption></figure>
-<figure><a href="02-home-clean.png"><img src="02-home-clean.png" width="360" alt="Screen 2, clean"></a><figcaption>Clean screen · <a href="02-home-clean.html">HTML</a></figcaption></figure>
-</div>
-</section><section id="s3">
-<h2>3 · CHANGED · Ticket, day +1: update line and two answers</h2>
-<ul><li>1. New update line on top: backend text (GROW-296). The Updates list already shows it, so no app change.</li><li>2. Bottom bar (app, GROW-298): while CONFIRM_INSTALL_TODAY is offered, two stacked answers replace इंस्टॉलेशन शुरू करें and its hint.</li></ul>
-<p>The rest of the ticket is unchanged.</p>
-<div class="pair">
-<figure><a href="03-ticket.png"><img src="03-ticket.png" width="360" alt="Screen 3, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="03-ticket.html">HTML</a></figcaption></figure>
-<figure><a href="03-ticket-clean.png"><img src="03-ticket-clean.png" width="360" alt="Screen 3, clean"></a><figcaption>Clean screen · <a href="03-ticket-clean.html">HTML</a></figcaption></figure>
-</div>
-</section><section id="s4">
-<h2>4 · NEW · Missed-slot sheet in the ticket, day +1 (app): the one sheet for the answer</h2>
-<ul><li>Replaces the CleverTap pop-up and the separate confirm sheet (2 Dec). Words are in PRD R6.</li><li>Opens at once with the ticket, every time it opens while CONFIRM_INSTALL_TODAY is offered, from the data the app holds (no wait for a reload). No earning line, no cancel note. The bar&#x27;s आज इंस्टॉल करेंगे and a push confirm link open it too. Not on a reload, not after a cancel link. Never on Home.</li><li>आज इंस्टॉल करेंगे sends the answer (6 → 8, or 7) · कनेक्शन नहीं लगा सकता → reason sheet (9) · ✕, back or outside closes it.</li></ul>
-<div class="pair">
-<figure><a href="04-missedsheet.png"><img src="04-missedsheet.png" width="360" alt="Screen 4, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="04-missedsheet.html">HTML</a></figcaption></figure>
-<figure><a href="04-missedsheet-clean.png"><img src="04-missedsheet-clean.png" width="360" alt="Screen 4, clean"></a><figcaption>Clean screen · <a href="04-missedsheet-clean.html">HTML</a></figcaption></figure>
-</div>
-</section><section id="s5">
-<h2>5 · NEW · Missed-slot sheet, last day (app)</h2>
+<h2>2 · NEW · Same sheet, last day</h2>
 <ul><li>Last-day body when is_last_missed_day is true; the number comes from missed_slot_days_pending.</li><li>No day count from the backend: title without the number.</li></ul>
 <div class="pair">
-<figure><a href="05-missedsheetlast.png"><img src="05-missedsheetlast.png" width="360" alt="Screen 5, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="05-missedsheetlast.html">HTML</a></figcaption></figure>
-<figure><a href="05-missedsheetlast-clean.png"><img src="05-missedsheetlast-clean.png" width="360" alt="Screen 5, clean"></a><figcaption>Clean screen · <a href="05-missedsheetlast-clean.html">HTML</a></figcaption></figure>
+<figure><a href="02-missedsheetlast.png"><img src="02-missedsheetlast.png" width="360" alt="Screen 2, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="02-missedsheetlast.html">HTML</a></figcaption></figure>
+<figure><a href="02-missedsheetlast-clean.png"><img src="02-missedsheetlast-clean.png" width="360" alt="Screen 2, clean"></a><figcaption>Clean screen · <a href="02-missedsheetlast-clean.html">HTML</a></figcaption></figure>
 </div>
-</section><section id="s6">
-<h2>6 · NEW state · Sending, inside the missed-slot sheet</h2>
-<ul><li>Same sheet, after a tap on आज इंस्टॉल करेंगे: POST /api/candidates/{id}/actions/confirm-install-today.</li><li>Primary shows loading; कनेक्शन नहीं लगा सकता and ✕ are off; back and a tap outside do nothing.</li><li>200 → screen 8 · 409 → close and refetch · other error or 15 s → screen 7.</li></ul>
+</section><section id="s3">
+<h2>3 · NEW state · आज इंस्टॉल करेंगे: sending</h2>
+<ul><li>Same sheet after a tap on आज इंस्टॉल करेंगे: POST /api/candidates/{id}/actions/confirm-install-today.</li><li>Primary shows loading; कनेक्शन नहीं लगा सकता and ✕ are off; back and a tap outside do nothing.</li><li>200 → 5 · 409 → close and refetch · other error or 15 s → 4.</li></ul>
 <div class="pair">
-<figure><a href="06-sending.png"><img src="06-sending.png" width="360" alt="Screen 6, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="06-sending.html">HTML</a></figcaption></figure>
-<figure><a href="06-sending-clean.png"><img src="06-sending-clean.png" width="360" alt="Screen 6, clean"></a><figcaption>Clean screen · <a href="06-sending-clean.html">HTML</a></figcaption></figure>
+<figure><a href="03-sending.png"><img src="03-sending.png" width="360" alt="Screen 3, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="03-sending.html">HTML</a></figcaption></figure>
+<figure><a href="03-sending-clean.png"><img src="03-sending-clean.png" width="360" alt="Screen 3, clean"></a><figcaption>Clean screen · <a href="03-sending-clean.html">HTML</a></figcaption></figure>
 </div>
-</section><section id="s7">
-<h2>7 · NEW state · Sending failed, inside the missed-slot sheet</h2>
+</section><section id="s4">
+<h2>4 · NEW state · Sending failed, in the sheet</h2>
 <ul><li>Same sheet: inline message above the buttons; Primary becomes फिर से भेजें.</li><li>Nothing changes. No dialog, no toast.</li></ul>
 <div class="pair">
-<figure><a href="07-failed.png"><img src="07-failed.png" width="360" alt="Screen 7, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="07-failed.html">HTML</a></figcaption></figure>
-<figure><a href="07-failed-clean.png"><img src="07-failed-clean.png" width="360" alt="Screen 7, clean"></a><figcaption>Clean screen · <a href="07-failed-clean.html">HTML</a></figcaption></figure>
+<figure><a href="04-failed.png"><img src="04-failed.png" width="360" alt="Screen 4, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="04-failed.html">HTML</a></figcaption></figure>
+<figure><a href="04-failed-clean.png"><img src="04-failed-clean.png" width="360" alt="Screen 4, clean"></a><figcaption>Clean screen · <a href="04-failed-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s5">
+<h2>5 · CHANGED · Answer recorded</h2>
+<ul><li>1. The sheet closes; toast जवाब दर्ज हो गया (app, new).</li><li>2. New update line on top (backend text).</li></ul>
+<p>The bar goes back to today&#x27;s इंस्टॉलेशन शुरू करें and hint.</p>
+<div class="pair">
+<figure><a href="05-recorded.png"><img src="05-recorded.png" width="360" alt="Screen 5, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="05-recorded.html">HTML</a></figcaption></figure>
+<figure><a href="05-recorded-clean.png"><img src="05-recorded-clean.png" width="360" alt="Screen 5, clean"></a><figcaption>Clean screen · <a href="05-recorded-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s6">
+<h2>6 · NO UI CHANGE · कनेक्शन नहीं लगा सकता: reason sheet straight away</h2>
+<ul><li>Only the flow changes (app, GROW-298): after the slot day the CSP can&#x27;t reschedule any more (GROW-287), so skip यह काम छोड़ रहे हैं? and open this sheet straight away: from the sheet, the bar, the ⋮ menu or a cancel push link.</li></ul>
+<div class="pair">
+<figure><a href="06-reason.png"><img src="06-reason.png" width="360" alt="Screen 6, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="06-reason.html">HTML</a></figcaption></figure>
+<figure><a href="06-reason-clean.png"><img src="06-reason-clean.png" width="360" alt="Screen 6, clean"></a><figcaption>Clean screen · <a href="06-reason-clean.html">HTML</a></figcaption></figure>
+</div>
+</section><section id="s7">
+<h2>7 · CHANGED · Sheet closed: the same two answers in the bar</h2>
+<ul><li>1. New update line on top: backend text (GROW-296), no app change.</li><li>2. Bottom bar (app): the same two answers, stacked, replace इंस्टॉलेशन शुरू करें and its hint. They act straight away, no sheet: आज इंस्टॉल करेंगे sends the answer (loading in the bar, then 5, or 8) · कनेक्शन नहीं लगा सकता → 6.</li></ul>
+<p>The sheet opens by itself again the next time the ticket opens.</p>
+<div class="pair">
+<figure><a href="07-ticket.png"><img src="07-ticket.png" width="360" alt="Screen 7, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="07-ticket.html">HTML</a></figcaption></figure>
+<figure><a href="07-ticket-clean.png"><img src="07-ticket-clean.png" width="360" alt="Screen 7, clean"></a><figcaption>Clean screen · <a href="07-ticket-clean.html">HTML</a></figcaption></figure>
 </div>
 </section><section id="s8">
-<h2>8 · CHANGED · Answer recorded</h2>
-<ul><li>1. Toast जवाब दर्ज हो गया (app, new).</li><li>2. New update line on top (backend text).</li></ul>
-<p>The bar goes back to today&#x27;s इंस्टॉलेशन शुरू करें and hint: no change.</p>
+<h2>8 · NEW state · Sending failed, from the bar</h2>
+<ul><li>After a tap on the bar&#x27;s आज इंस्टॉल करेंगे: the same inline message above the bar; Primary becomes फिर से भेजें.</li><li>Nothing changes. No sheet, no dialog, no toast.</li></ul>
 <div class="pair">
-<figure><a href="08-recorded.png"><img src="08-recorded.png" width="360" alt="Screen 8, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="08-recorded.html">HTML</a></figcaption></figure>
-<figure><a href="08-recorded-clean.png"><img src="08-recorded-clean.png" width="360" alt="Screen 8, clean"></a><figcaption>Clean screen · <a href="08-recorded-clean.html">HTML</a></figcaption></figure>
-</div>
-</section><section id="s9">
-<h2>9 · NO UI CHANGE · Reason sheet opens straight away</h2>
-<ul><li>Only the flow changes (app, GROW-298): after the slot day the CSP can&#x27;t reschedule any more (GROW-287), so skip यह काम छोड़ रहे हैं? and open this sheet straight away, from the bar, the ⋮ menu, the missed-slot sheet or a cancel push link.</li></ul>
-<div class="pair">
-<figure><a href="09-reason.png"><img src="09-reason.png" width="360" alt="Screen 9, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="09-reason.html">HTML</a></figcaption></figure>
-<figure><a href="09-reason-clean.png"><img src="09-reason-clean.png" width="360" alt="Screen 9, clean"></a><figcaption>Clean screen · <a href="09-reason-clean.html">HTML</a></figcaption></figure>
+<figure><a href="08-barfailed.png"><img src="08-barfailed.png" width="360" alt="Screen 8, changes boxed in blue"></a><figcaption>What changes (boxed) · <a href="08-barfailed.html">HTML</a></figcaption></figure>
+<figure><a href="08-barfailed-clean.png"><img src="08-barfailed-clean.png" width="360" alt="Screen 8, clean"></a><figcaption>Clean screen · <a href="08-barfailed-clean.html">HTML</a></figcaption></figure>
 </div>
 </section>
 </main>

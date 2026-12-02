@@ -198,7 +198,7 @@ footer p{margin:4px 0}
 <h2 id="missed-slot-sheet">Missed-slot sheet in the ticket</h2>
 <p>When the CSP opens a missed booking's ticket, the app's own bottom sheet explains what's at stake and asks for an answer. It never opens on Home. It replaced the CleverTap pop-up on 2 Dec 2026: the app builds it in <a href="https://linear.app/wiom-reset/issue/GROW-298/app-install-today-confirmation-and-deep-links-to-it-and-to-the-cancel" rel="noopener">GROW-298</a>, so there is no in-app campaign to set up.</p>
 <ul>
-<li><b>When:</b> at once, together with the ticket, every time the CSP opens a missed booking's ticket while the backend offers the answer. The bar's "आज इंस्टॉल करेंगे" and a push confirm link open the same sheet; it is the only sheet for the answer. Not on a reload, and not when a cancel link opened the ticket. ✕, back or a tap outside closes it.</li>
+<li><b>When:</b> at once, together with the ticket, every time the CSP opens a missed booking's ticket while the backend offers the answer. A push confirm link opens it too. Once it is closed, the same two answers sit in the ticket's bar and act straight away: "आज इंस्टॉल करेंगे" records the answer, "कनेक्शन नहीं लगा सकता" opens the reasons. The sheet opens again the next time the ticket opens. Not on a reload, and not when a cancel link opened the ticket. ✕, back or a tap outside closes it.</li>
 <li><b>Which booking:</b> the one whose ticket is open. Each button opens its sheet on that ticket.</li>
 </ul>
 <p><b>Copy</b></p>
@@ -225,7 +225,7 @@ footer p{margin:4px 0}
 </ul>
 <h2 id="build">Build</h2>
 <p>Implementation details are in the tickets: <a href="https://linear.app/wiom-reset/issue/GROW-296/ct-events-nudge-csps-on-slot-missed-installations-technician-assigned" rel="noopener">GROW-296</a> for the backend and CleverTap set-up, <a href="https://linear.app/wiom-reset/issue/GROW-298/app-install-today-confirmation-and-deep-links-to-it-and-to-the-cancel" rel="noopener">GROW-298</a> for the app.</p>
-<p><b>Phase 1</b> builds the missed-slot sheet inside the ticket and the two answers its buttons open (GROW-298); its final screens are on the <a href="https://claude.ai/artifact/VrUU78h2JYhhqx7CGNNtQy" rel="noopener">design canvas</a>, each marked New, Changed or No UI change (<a href="screens/">plain export</a>: PNG and HTML, no sign-in).</p>
+<p><b>The app (GROW-298)</b> builds one flow: the missed-slot sheet that opens by itself in the ticket, and the same two answers in the ticket's bar. Its final screens are on the <a href="https://claude.ai/artifact/VrUU78h2JYhhqx7CGNNtQy" rel="noopener">design canvas</a>, each marked New, Changed or No UI change (<a href="screens/">plain export</a>: PNG and HTML, no sign-in).</p>
 
 <div class="eyebrow part-eyebrow">Tab 2</div>
 <h2 id="copy-v1" class="part">Copy v1: every missed-slot message, word for word</h2>
