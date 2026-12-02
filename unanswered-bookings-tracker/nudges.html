@@ -206,9 +206,8 @@ footer p{margin:4px 0}
 <li>Title: यह टिकट {N} दिन से पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं ({N} = days pending, 1 to 3). Without a day count: यह टिकट पेंडिंग है, अभी बताएं लगा पाएंगे या नहीं</li>
 <li>Body: ग्राहक अब भी इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो {removal_date} की रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</li>
 <li>Body, last day: आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</li>
-<li>Cancel note: वजह बताकर कैंसिल करने पर स्कोर पर असर नहीं, सिवाय ‘टेक्नीशियन नहीं है’।</li>
 </ul>
-<p><b>Money line</b>, kept (the install's payout, the same amount the ticket's earning line shows; when the server sends none, there is no line): इस कनेक्शन पर ₹{payout} कमाएँ</p>
+<p>No earning line and no cancel note in this sheet (removed 2 Dec): just the title, the body and the two buttons.</p>
 <p><b>Buttons</b></p>
 <ul>
 <li>Primary: आज इंस्टॉल करेंगे → sends the answer from this sheet; sending and "couldn't send" show inside it (GROW-298)</li>
@@ -278,8 +277,6 @@ footer p{margin:4px 0}
 <tr><td>Body, day +1 or +2</td><td>ग्राहक अब भी इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो {removal_date} की रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>The customer is still waiting. If it isn't installed, this install task is removed on the night of {removal_date} and your Seva Sthithi drops.</td></tr>
 <tr><td>Body, no removal date</td><td>ग्राहक अब भी इंतज़ार में हैं। इंस्टॉल नहीं हुआ तो यह टिकट जल्द ही हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>The customer is still waiting. If it isn't installed, this install task will be removed soon and your Seva Sthithi drops.</td></tr>
 <tr><td>Body, last day</td><td>आज आखिरी दिन है। इंस्टॉल नहीं हुआ तो आज रात यह टिकट हटा दिया जाएगा और सेवा स्थिति खराब होगी।</td><td>Today is the last day. If it isn't installed, this install task is removed tonight and your Seva Sthithi drops.</td></tr>
-<tr><td>Earning line: the install's payout, as on the ticket's earning line; no amount, no line</td><td>इस कनेक्शन पर ₹{payout} कमाएँ</td><td>Earn ₹{payout} on this connection</td></tr>
-<tr><td>Cancel note</td><td>नहीं लगा सकते तो कैंसिल करके सही वजह बताएँ। वजह सही निकली तो सेवा स्थिति पर असर नहीं पड़ेगा।</td><td>If you can't, cancel and give the real reason. If it checks out, your Seva Sthithi isn't affected.</td></tr>
 <tr><td>Main button (sends the answer)</td><td>आज इंस्टॉल करेंगे</td><td>We'll install today</td></tr>
 <tr><td>Second button</td><td>कनेक्शन नहीं लगा सकता</td><td>Can't install the connection</td></tr>
 <tr><td>Close</td><td>✕, no words</td><td>—</td></tr>
@@ -303,7 +300,7 @@ footer p{margin:4px 0}
 <ul>
 <li><b>Title length.</b> The new titles run to about 57 characters, so a narrow phone may cut the end ("…या नहीं"). The start still says the ticket is pending; if cuts are common, the ask can move to the body.</li>
 <li><b>Several tickets.</b> One title can't count days for several tickets, so P3 and P4 say "{N} टिकट पेंडिंग हैं" before the same ask.</li>
-<li><b>Cancel note.</b> Earlier drafts said cancelling costs nothing "सिवाय ‘टेक्नीशियन नहीं है’". The app's own wording has no exception, so v1 leaves it out. Is there one?</li>
+<li><b>Cancel note.</b> Dropped from the missed-slot sheet on 2 Dec, so this question is closed.</li>
 <li><b>Day +1 update line.</b> Settled 1 Dec: on day +1 and day +2 the ticket line is "यह काम पिछले {1} दिन से पेंडिंग है। इसे आज ही इंस्टॉल करें या कैंसिल करें, ताकि ग्राहक को जल्द से जल्द इंटरनेट मिल सके।", with {1} = days pending. The pushes keep "यह टिकट {days_pending} दिन से पेंडिंग है…".</li>
 </ul>
 
