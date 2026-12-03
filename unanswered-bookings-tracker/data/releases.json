@@ -1,12 +1,7 @@
 [
  {
-  "d": "2026-11-27",
-  "label": "CleverTap nudges live",
-  "detail": "Daily 10 AM push to every CSP with a missed-slot booking, opening the oldest one (GROW-296)"
- },
- {
-  "d": "2026-11-28",
-  "label": "App update live",
-  "detail": "Booking asks the CSP for an answer: install, a new day, or cancel with a reason"
+  "d": "2026-12-03",
+  "label": "Missed-slot push and app sheet live",
+  "detail": "From the morning after the slot day: an update in the ticket at 9 AM with the card back on top of Home, and an 11 AM push to the CSP owner that opens the booking (GROW-296). The ticket opens a sheet asking for an answer: install today, or cancel with a reason (GROW-298)."
  }
 ]

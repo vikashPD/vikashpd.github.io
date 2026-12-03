@@ -73,7 +73,7 @@ footer p{margin:4px 0}
 <div class="eyebrow">Wiom · CSP install journey</div>
 <h1>Bookings that go unanswered after a technician is assigned: diagnosis and next steps</h1>
 <p class="byline">26 Nov 2026 · Design</p>
-<p class="lead">Once the slot day ends, the CSP gets no push and no in-app update until the system cancels the booking 72 hours later. In that silence, 1 in 10 bookings with a technician gets no answer from the CSP: no install, no new time, no reason. In October that was 1,070 bookings, 964 of them never installed and ₹10.6 lakh lost. Our goal is that every booking past its slot day gets an answer within a day, and the first fix goes into a test on 30 Nov.</p>
+<p class="lead">Once the slot day ends, the CSP gets no push and no in-app update until the system cancels the booking 72 hours later. In that silence, 1 in 10 bookings with a technician gets no answer from the CSP: no install, no new time, no reason. In October that was 1,070 bookings, 964 of them never installed and ₹10.6 lakh lost. Our goal is that every booking past its slot day gets an answer within a day, and the first fix goes live on 3 Dec.</p>
 
 <h2>The problem</h2>
 <p>Every month, 7 to 11 of every 100 install tasks that get a technician get no answer from the CSP: no install, no new time, no reason. The system cancels them 72 hours after the slot day ends, and by then the customer is usually gone.</p>
@@ -125,7 +125,7 @@ footer p{margin:4px 0}
 </ul>
 
 <h2>What we'll do next</h2>
-<p><b>First step, starting 27 Nov: two changes that fill the silent days, so every missed booking gets an answer.</b></p>
+<p><b>First step, live from 3 Dec: two changes that fill the silent days, so every missed booking gets an answer.</b></p>
 <ol>
 <li><b>Follow up every missed slot day.</b> We'll extend the 9 AM reminder to bookings past their slot day, with an 11 AM push to the CSP owner that opens the booking (technicians get none). From the next morning, the booking is back at the top of the CSP's home page, asking for an answer: confirm they'll install today, or cancel with a reason. On the last day the CSP gets a final warning. After the slot day, a new day is no longer an answer (GROW-287).</li>
 <li><b>Make the consequences clear.</b> Every nudge spells out what happens if the CSP stays silent: the customer keeps waiting, the booking is cancelled and it counts as a no-show on their score. It also makes clear that cancelling with a reason doesn't count against them.</li>
@@ -151,14 +151,14 @@ footer p{margin:4px 0}
 <p>Ruled out: a pop-up that blocks the app until the CSP acts. It would hold up their service, NetBox pickup and recharge work.</p>
 <p><b>How we'll test it.</b> November is already at 7.3% so far, after slot-day nudges were added between 28 Oct and 6 Nov (a 3 PM re-nudge, a push per booking and the technician's own push), so a before-and-after comparison would mix those in and flatter us.</p>
 <ul>
-<li><b>Main test, from 30 Nov:</b> split the 309 CSPs in half, each with a similar mix of big and small CSPs. One half gets 1 to 3; the other keeps today's nudges. After about 3 weeks, we compare unanswered cancellations, answers within a day and installs.</li>
+<li><b>Main test, from 3 Dec:</b> split the 309 CSPs in half, each with a similar mix of big and small CSPs. One half gets 1 to 3; the other keeps today's nudges. After about 3 weeks, we compare unanswered cancellations, answers within a day and installs.</li>
 <li><b>Wording test, inside the test half:</b> the consequence message alone versus one that also shows the payout. Taps give an early signal; installs within a day decide it.</li>
 <li><b>Escalation test, once 5 is built:</b> of the CSPs who haven't responded by evening, only half get WhatsApp or SMS, so we see what the second channel adds.</li>
 <li><b>Handoff check:</b> a cancellation with a reason already re-sends the booking at once, so we compare how often those bookings get installed by a new CSP with the ones the system cancels after 72 hours. Today only 60 of October's 1,070 cancelled bookings were installed by a new CSP.</li>
 </ul>
 </article>
 <footer>
-<p>Copy of the solution doc as of 26 Nov 2026. The daily tracker chart updates every morning; <span id="src">last refresh pending</span>.</p>
+<p>Copy of the solution doc as of 3 Dec 2026. The daily tracker chart updates about every 3 hours; <span id="src">last refresh pending</span>.</p>
 </footer>
 </main>
 <script src="tracker-chart.js?v=2"></script>
