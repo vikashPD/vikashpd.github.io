@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T21:03:42+05:30",
+ "generated_at": "2026-12-19T01:20:21+05:30",
  "source": "Wiom Metabase (Snowflake): install tasks that reached Technician Assigned, grouped by slot day",
  "rows": [
   {
@@ -683,8 +683,8 @@
    "installed": 186,
    "csp_reason": 78,
    "customer_cancelled": 21,
-   "no_answer": 0,
-   "open_now": 17
+   "no_answer": 13,
+   "open_now": 0
   },
   {
    "d": "2026-12-16",
@@ -703,6 +703,15 @@
    "customer_cancelled": 5,
    "no_answer": 0,
    "open_now": 31
+  },
+  {
+   "d": "2026-12-18",
+   "assigned": 315,
+   "installed": 213,
+   "csp_reason": 39,
+   "customer_cancelled": 1,
+   "no_answer": 0,
+   "open_now": 62
   }
  ]
 }
